@@ -889,12 +889,18 @@
     .a-btn:disabled { background: var(--btn); border-color: var(--btn); color: var(--muted); cursor: default; filter: none; }
     .a-btn .icon { width: var(--icon); height: var(--icon); }
     .seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--surface); overflow: hidden; }
-    .seg button { height: calc(var(--h-control) - 2px); padding: 0 10px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-body); cursor: pointer;
+    .seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: calc(var(--h-control) - 2px); padding: 0 11px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-body); font-weight: 500; white-space: nowrap; cursor: pointer;
       transition: background-color var(--t-fast), color var(--t-fast); }
     .seg button + button { border-left: 1px solid var(--border); }
     .seg button:hover { background: var(--btn); color: var(--text); }
     .seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--text); font-weight: 600; }
     .seg button:focus-visible { outline-offset: -2px; }
+    .fld .seg { display: flex; width: 100%; }
+    .fld .seg button { flex: 1; }
+    .theme-swatch { display: inline-grid; grid-template-columns: 7px 7px; width: 16px; height: 14px; padding: 1px; border: 1px solid var(--border); border-radius: 2px; background: var(--bg); overflow: hidden; flex: none; }
+    .theme-swatch i { display: block; height: 100%; }
+    .theme-swatch .sw-bg { background: var(--bg); }
+    .theme-swatch .sw-acc { background: var(--accent); }
     .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .kpi { padding: 16px 18px; }
     .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -912,6 +918,7 @@
     .a-table tbody tr { transition: background-color var(--t-fast); }
     .a-table tbody tr:hover { background: var(--btn); }
     .a-table tbody tr.sel { background: var(--accent-wash); }
+    .a-table tbody tr.sel td:first-child { border-left: 3px solid var(--accent); }
     .a-table .r { text-align: right; }
     .a-sub { display: block; color: var(--muted); font-size: var(--fs-small); }
     .a-pager { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding: 8px 12px; border-top: 1px solid var(--border);
@@ -920,7 +927,7 @@
     .ib { width: var(--h-icon-btn); height: var(--h-icon-btn); display: inline-grid; place-items: center; border: 0; border-radius: var(--r-2);
       background: transparent; color: var(--muted); cursor: pointer; transition: background-color var(--t-fast), color var(--t-fast); }
     .ib:hover { background: var(--btn); color: var(--text); }
-    .ib.del:hover { color: var(--red); }
+    .ib.del:hover { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
     .ib .icon { width: 15px; height: 15px; }
     .chip-s { --c: var(--muted); display: inline-flex; align-items: center; gap: 6px; height: var(--h-chip); padding: 0 8px; border-radius: var(--r-1);
       font-size: var(--fs-sm); font-weight: 500; white-space: nowrap; color: var(--c); line-height: 1;
@@ -1041,6 +1048,131 @@
 
     /* Field labels are sentence case (caps are only for eyebrows and table headers) */
     .fld > .a-label, .spec .card label.f { font-family: var(--sans); font-size: var(--fs-sm); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text); }
+
+    /* ---------- Section 5: Pipeline rail, filter toolbar, selects, info popovers, check pills, detail cards, drawer ---------- */
+    .pipeline-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-3); overflow: hidden; }
+    .pipeline-header { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 11px 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .pipeline-title-group { display: flex; align-items: center; gap: var(--s-2); min-width: 0; flex-wrap: wrap; }
+    .pipeline-heading { margin: 0; font-size: var(--fs-md); font-weight: 600; color: var(--text); }
+    .pipeline-controls { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+    .pipeline-stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .pipeline-stage-cell { position: relative; display: flex; border-right: 1px solid var(--border); }
+    .pipeline-stage-cell:last-child { border-right: 0; }
+    .pipeline-stage { position: relative; width: 100%; display: flex; flex-direction: column; gap: 3px; padding: 13px 15px 14px; border: 0; background: transparent;
+      color: var(--text); font-family: var(--sans); text-align: left; cursor: pointer; transition: background-color var(--t-fast); }
+    .pipeline-stage::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: transparent; transition: background-color var(--t-fast); }
+    .pipeline-stage:hover { background: var(--btn); }
+    .pipeline-stage:focus-visible { outline-offset: -2px; }
+    .pipeline-stage.selected { background: var(--accent-wash); }
+    .pipeline-stage.selected::before { background: var(--accent); }
+    .pipeline-stage.pass::before { background: var(--green); }
+    .pipeline-stage.warn { background: color-mix(in srgb, var(--amber) var(--tint-fill), transparent); }
+    .pipeline-stage.warn::before { background: var(--amber); }
+    .pipeline-stage.fail { background: color-mix(in srgb, var(--red) var(--tint-fill), transparent); }
+    .pipeline-stage.fail::before { background: var(--red); }
+    .pipeline-stage.skip { opacity: 0.45; }
+    .pipeline-stage-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); margin-bottom: 4px; }
+    .pipeline-stage-num { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+    .pipeline-stage.selected .pipeline-stage-num { color: var(--accent); }
+    .pipeline-stage.pass .pipeline-stage-num { color: var(--green); }
+    .pipeline-stage.warn .pipeline-stage-num { color: var(--amber); }
+    .pipeline-stage.fail .pipeline-stage-num { color: var(--red); }
+    .pipeline-stage .stage-ico { width: 14px; height: 14px; flex: none; color: var(--muted); }
+    .pipeline-stage.pass .stage-ico { color: var(--green); }
+    .pipeline-stage.warn .stage-ico { color: var(--amber); }
+    .pipeline-stage.fail .stage-ico { color: var(--red); }
+    .pipeline-stage-title { font-size: var(--fs-md); font-weight: 600; color: var(--text); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pipeline-stage-sub { font-size: var(--fs-xs); color: var(--muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pipeline-seam-chevron { position: absolute; right: -9px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; border-radius: var(--r-1);
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted); display: grid; place-items: center; z-index: 2; pointer-events: none;
+      transition: color var(--t-fast), border-color var(--t-fast); }
+    .pipeline-seam-chevron .icon { width: 12px; height: 12px; }
+    .pipeline-seam-chevron.pass { color: var(--green); border-color: color-mix(in srgb, var(--green) var(--tint-line), var(--border)); }
+    .pipeline-seam-chevron.warn { color: var(--amber); border-color: color-mix(in srgb, var(--amber) var(--tint-line), var(--border)); }
+    .pipeline-seam-chevron.fail { color: var(--red); border-color: color-mix(in srgb, var(--red) var(--tint-line), var(--border)); }
+    .pipeline-inspector { padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+    .pipeline-inspector-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 280px; }
+    .pipeline-inspector-head { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+    .pipeline-inspector-step { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 600; color: var(--accent); }
+    .pipeline-inspector-finding { font-size: var(--fs-md); color: var(--text); }
+    .pipeline-inspector-config { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+    .pipeline-meta-strip { display: flex; align-items: center; gap: var(--s-4); padding: 8px 16px; border-top: 1px solid var(--border); background: var(--surface); flex-wrap: wrap; }
+    .pipeline-meta-item { display: inline-flex; align-items: baseline; gap: var(--s-2); font-size: var(--fs-xs); }
+    .pipeline-meta-key { color: var(--muted); white-space: nowrap; }
+    .pipeline-meta-val { font-family: var(--mono); font-size: var(--fs-xs); color: var(--text); font-weight: 500; white-space: nowrap; }
+    .pipeline-meta-sep { width: 1px; height: 12px; background: var(--border); flex: none; }
+    @media (max-width: 1120px) {
+      .pipeline-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pipeline-stage-cell:nth-child(3n) { border-right: 0; }
+      .pipeline-stage-cell:nth-child(n + 4) { border-top: 1px solid var(--border); }
+      .pipeline-seam-chevron { display: none; }
+    }
+    @media (max-width: 640px) {
+      .pipeline-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pipeline-stage-cell:nth-child(3n) { border-right: 1px solid var(--border); }
+      .pipeline-stage-cell:nth-child(2n) { border-right: 0; }
+      .pipeline-stage-cell:nth-child(n + 3) { border-top: 1px solid var(--border); }
+      .pipeline-meta-sep { display: none; }
+    }
+
+    .table-toolbar { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+    .search-box { position: relative; display: flex; align-items: center; width: 280px; max-width: 100%; }
+    .search-box .icon { position: absolute; left: 10px; width: 14px; height: 14px; color: var(--muted); pointer-events: none; }
+    .search-box input { width: 100%; height: var(--h-control); padding: 0 12px 0 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); color: var(--text); font: inherit; font-size: var(--fs-body); }
+    .search-box input:focus { border-color: var(--accent); outline: none; }
+
+    .check-pills { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+    .check-pill { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: var(--r-2); border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-family: var(--mono); font-size: var(--fs-xs); cursor: pointer;
+      transition: border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast); }
+    .check-pill:hover { background: var(--btn); color: var(--text); }
+    .check-pill.selected { border-color: var(--accent-line); background: var(--accent-wash); color: var(--text); font-weight: 600; }
+    .check-pill.danger-selected { border-color: color-mix(in srgb, var(--red) var(--tint-line), var(--border)); background: color-mix(in srgb, var(--red) var(--tint-fill), var(--surface)); color: var(--red); font-weight: 600; }
+    .check-pill .icon { width: 12px; height: 12px; }
+
+    .select-trigger { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); width: 100%; height: var(--h-control); padding: 0 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); color: var(--text); font: inherit; font-size: var(--fs-body); cursor: pointer; }
+    .select-trigger[aria-expanded="true"] { border-color: var(--accent); }
+    .select-trigger[aria-expanded="true"] .icon { transform: rotate(180deg); }
+    .select-popover { margin-top: 6px; padding: 5px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-3); box-shadow: var(--shadow-pop); }
+    .select-option { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); width: 100%; min-height: 32px; padding: 5px 9px; border: 1px solid transparent;
+      border-radius: var(--r-2); background: transparent; color: var(--text); font: inherit; font-size: var(--fs-body); text-align: left; cursor: pointer; }
+    .select-option:hover { background: var(--btn); }
+    .select-option.active { background: var(--accent-wash); border-color: var(--accent-line); font-weight: 600; }
+    .select-option .icon { width: 14px; height: 14px; color: var(--accent); }
+
+    .label-row { display: inline-flex; align-items: center; gap: 4px; }
+    .info-tip-btn { width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--r-2); background: transparent; color: var(--muted); display: inline-grid; place-items: center; cursor: pointer; }
+    .info-tip-btn:hover { background: var(--btn); color: var(--text); }
+    .info-tip-btn[aria-expanded="true"] { background: var(--accent-wash); color: var(--accent); }
+    .info-tip-btn .icon { width: 14px; height: 14px; }
+    .info-tip-popover { margin-top: 6px; width: 308px; max-width: 100%; padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-3);
+      box-shadow: var(--shadow-pop); font-size: var(--fs-sm); line-height: 1.5; }
+    .info-tip-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-weight: 600; color: var(--text); }
+    .info-tip-body { color: var(--muted); }
+
+    .drop.has-file { display: flex; align-items: center; gap: var(--s-3); padding: 14px; border-style: solid; border-color: var(--accent-line); background: var(--accent-wash); text-align: left; }
+    .drop-file-icon { width: 36px; height: 36px; border-radius: var(--r-2); background: var(--panel); border: 1px solid var(--accent-line); color: var(--accent); display: grid; place-items: center; flex: none; }
+    .drop-file-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .drop-file-meta b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .switch-sub-group { margin-left: var(--s-3); padding-left: var(--s-3); border-left: 1px solid var(--border); margin-top: var(--s-2); display: flex; flex-direction: column; gap: 6px; }
+    .switch-sub-group.dimmed { opacity: 0.45; pointer-events: none; }
+
+    .detail-card { border: 1px solid var(--border); border-left: 3px solid var(--c, var(--border)); background: var(--surface); border-radius: var(--r-2); padding: var(--s-4); }
+    .detail-card.ok { --c: var(--green); }
+    .detail-card.warn { --c: var(--amber); }
+    .detail-card.err { --c: var(--red); }
+    .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--s-4); margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--border); }
+    .kv-item { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .kv-val { font-family: var(--mono); font-size: var(--fs-sm); color: var(--text); word-break: break-word; }
+    .hash-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); }
+
+    .drawer-spec { display: flex; flex-direction: column; max-height: 290px; background: var(--panel); border: 1px solid var(--border); border-left: 2px solid var(--accent-line);
+      border-radius: var(--r-3); box-shadow: var(--shadow-pop); overflow: hidden; }
+    .drawer-spec-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .drawer-spec-sub { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+    .drawer-spec-body { flex: 1 1 auto; min-height: 0; padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: var(--s-3); }
   </style>
 </head>
 <body>
@@ -1417,6 +1549,220 @@
             <p class="note" style="margin-top:0">Chart series use <code>--chart-1…5</code> (accent, strong neutral, dim accent, dim neutral, pale accent), never green/amber/red. More than five series: fold the rest into "Other" (<code>--chart-other</code>) or use a table. Status colours appear in a chart only when the series <em>is</em> a status (passed / failed). Gridlines: <code>--chart-grid</code>, dashed, 1px. Bars: square, 1px radius, 1px gap between stacked parts.</p>
           </div>
         </div>
+      <section>
+        <h2>5 · Instrumentation rail · filter toolbar · custom select · info popover · check pills · detail cards · drawer</h2>
+
+        <div class="pipeline-panel" id="pipelineSpec" aria-label="6-stage verification pipeline">
+          <div class="pipeline-header">
+            <div class="pipeline-title-group">
+              <h3 class="pipeline-heading">Verification pipeline</h3>
+              <span class="tag">vn-strict-etsi-v1</span>
+            </div>
+            <div class="pipeline-controls">
+              <span class="seg" role="group" aria-label="Diagram mode">
+                <button type="button" aria-pressed="true">Structure</button>
+                <button type="button" aria-pressed="false">Simulate</button>
+              </span>
+              <span class="chip-s ok">Passed</span>
+            </div>
+          </div>
+          <div class="pipeline-stages">
+            <div class="pipeline-stage-cell">
+              <button type="button" class="pipeline-stage pass" data-step="01" data-title="Ingest" data-status="Passed" data-tone="ok" data-finding="Streamed PDF (412 KB), computed SHA-256 on the fly, verified magic bytes." data-config="Zero-Retention · Spill > 4 MB" aria-pressed="false">
+                <div class="pipeline-stage-top"><span class="pipeline-stage-num">01</span><svg class="icon stage-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <div class="pipeline-stage-title">Ingest</div>
+                <div class="pipeline-stage-sub">Stream · SHA-256</div>
+              </button>
+              <span class="pipeline-seam-chevron pass" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+            </div>
+            <div class="pipeline-stage-cell">
+              <button type="button" class="pipeline-stage pass" data-step="02" data-title="Security preflight" data-status="Passed" data-tone="ok" data-finding="Passed parser guardrails: no DTD/XXE, no FlateDecode bomb, contiguous ByteRange." data-config="XML depth ≤ 64 · PDF revisions ≤ 10" aria-pressed="false">
+                <div class="pipeline-stage-top"><span class="pipeline-stage-num">02</span><svg class="icon stage-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <div class="pipeline-stage-title">Security preflight</div>
+                <div class="pipeline-stage-sub">XXE · Bomb · ByteRange</div>
+              </button>
+              <span class="pipeline-seam-chevron pass" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+            </div>
+            <div class="pipeline-stage-cell">
+              <button type="button" class="pipeline-stage pass selected" data-step="03" data-title="Signature integrity" data-status="Passed" data-tone="ok" data-finding="Cryptographic signature matches full document scope; no post-sign shadow modification." data-config="PAdES + XAdES · Shadow Attack · XSW" aria-pressed="true">
+                <div class="pipeline-stage-top"><span class="pipeline-stage-num">03</span><svg class="icon stage-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <div class="pipeline-stage-title">Signature integrity</div>
+                <div class="pipeline-stage-sub">ETSI + VN</div>
+              </button>
+              <span class="pipeline-seam-chevron pass" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+            </div>
+            <div class="pipeline-stage-cell">
+              <button type="button" class="pipeline-stage pass" data-step="04" data-title="CA trust chain" data-status="Passed" data-tone="ok" data-finding="X.509 chain validated to active Root CA under SHELL model." data-config="3 CA groups · SHELL" aria-pressed="false">
+                <div class="pipeline-stage-top"><span class="pipeline-stage-num">04</span><svg class="icon stage-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <div class="pipeline-stage-title">CA trust chain</div>
+                <div class="pipeline-stage-sub">3 CA groups · SHELL</div>
+              </button>
+              <span class="pipeline-seam-chevron pass" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+            </div>
+            <div class="pipeline-stage-cell">
+              <button type="button" class="pipeline-stage pass" data-step="05" data-title="Revocation and TSA" data-status="Passed" data-tone="ok" data-finding="Matched L1 CRL snapshot (GOOD) and verified RFC 3161 timestamp token." data-config="CRL only · TSA" aria-pressed="false">
+                <div class="pipeline-stage-top"><span class="pipeline-stage-num">05</span><svg class="icon stage-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <div class="pipeline-stage-title">Revocation and TSA</div>
+                <div class="pipeline-stage-sub">CRL only · TSA</div>
+              </button>
+              <span class="pipeline-seam-chevron pass" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+            </div>
+            <div class="pipeline-stage-cell">
+              <button type="button" class="pipeline-stage pass" data-step="06" data-title="Crypto and verdict" data-status="Passed" data-tone="ok" data-finding="RSA-2048 + SHA-256 meets cryptographic constraints -> TOTAL_PASSED (18 ms)." data-config="Strict · RSA 2048+" aria-pressed="false">
+                <div class="pipeline-stage-top"><span class="pipeline-stage-num">06</span><svg class="icon stage-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <div class="pipeline-stage-title">Crypto and verdict</div>
+                <div class="pipeline-stage-sub">Strict · RSA 2048+</div>
+              </button>
+            </div>
+          </div>
+          <div class="pipeline-inspector" id="pipelineInspector">
+            <div class="pipeline-inspector-main">
+              <div class="pipeline-inspector-head">
+                <span class="pipeline-inspector-step" id="piStep">03</span>
+                <strong id="piTitle">Signature integrity</strong>
+                <span class="chip-s ok" id="piStatus">Passed</span>
+              </div>
+              <div class="pipeline-inspector-finding" id="piFinding">Cryptographic signature matches full document scope; no post-sign shadow modification.</div>
+              <div class="pipeline-inspector-config" id="piConfig">PAdES + XAdES · Shadow Attack · XSW</div>
+            </div>
+          </div>
+          <div class="pipeline-meta-strip">
+            <span class="pipeline-meta-item"><span class="pipeline-meta-key">Policy</span><span class="pipeline-meta-val">vn-strict-etsi-v1</span></span>
+            <span class="pipeline-meta-sep"></span>
+            <span class="pipeline-meta-item"><span class="pipeline-meta-key">Revocation</span><span class="pipeline-meta-val">L1 Cache HIT</span></span>
+            <span class="pipeline-meta-sep"></span>
+            <span class="pipeline-meta-item"><span class="pipeline-meta-key">Latency</span><span class="pipeline-meta-val">18 ms</span></span>
+          </div>
+        </div>
+        <p class="note">Pipeline rail: single-frame hairline grid (no floating cards), 2px top status bar per cell, 17×17 seam chevrons centred on vertical dividers, click any stage to inspect below.</p>
+
+        <div style="margin-top:20px">
+          <div class="table-toolbar">
+            <div class="search-box">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="text" placeholder="Search by document SHA-256…" aria-label="Search documents" />
+            </div>
+            <span class="seg" role="group" aria-label="Format filter">
+              <button type="button" aria-pressed="true">All</button>
+              <button type="button" aria-pressed="false">PDF</button>
+              <button type="button" aria-pressed="false">XML</button>
+            </span>
+            <span class="seg" role="group" aria-label="Verdict filter">
+              <button type="button" aria-pressed="true">Any verdict</button>
+              <button type="button" aria-pressed="false">Valid</button>
+              <button type="button" aria-pressed="false">Indeterminate</button>
+              <button type="button" aria-pressed="false">Invalid</button>
+            </span>
+            <button class="a-btn" type="button">Filter</button>
+          </div>
+          <p class="note">Table filter toolbar: search box paired with 1 to 2 flush segmented filter groups. Inside forms, <code>.fld .seg</code> stretches options to equal width and can include theme swatches:</p>
+          <div class="fld" style="margin-top:10px; max-width:520px">
+            <span class="seg" role="group" aria-label="Dark themes">
+              <button type="button" aria-pressed="true"><span class="theme-swatch" data-theme="null" aria-hidden="true"><i class="sw-bg"></i><i class="sw-acc"></i></span><span>Night Owl</span></button>
+              <button type="button" aria-pressed="false"><span class="theme-swatch" data-theme="null-graphite" aria-hidden="true"><i class="sw-bg"></i><i class="sw-acc"></i></span><span>Graphite</span></button>
+              <button type="button" aria-pressed="false"><span class="theme-swatch" data-theme="tokyo-night" aria-hidden="true"><i class="sw-bg"></i><i class="sw-acc"></i></span><span>Tokyo Night</span></button>
+            </span>
+          </div>
+        </div>
+
+        <div class="grid g2" style="margin-top:22px">
+          <div>
+            <div class="a-label" style="margin-bottom:8px">Custom select popover</div>
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="true">
+              <span>vn-strict-etsi-v1 (PDF and XML)</span>
+              <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="select-popover" role="listbox" aria-label="Validation policy">
+              <button type="button" class="select-option active" role="option" aria-selected="true"><span>vn-strict-etsi-v1 (PDF and XML)</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+              <button type="button" class="select-option" role="option" aria-selected="false"><span>vn-einvoice-tt78-v1 (XML only)</span></button>
+              <button type="button" class="select-option" role="option" aria-selected="false"><span>vn-airgapped-offline-v1 (Offline CRL)</span></button>
+            </div>
+            <div style="margin-top:16px">
+              <div class="a-label" style="margin-bottom:8px">Check pills (multi-select)</div>
+              <div class="check-pills" id="checkPillsSpec">
+                <button type="button" class="check-pill selected"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>SHA256</button>
+                <button type="button" class="check-pill selected"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>SHA384</button>
+                <button type="button" class="check-pill">SHA512</button>
+                <button type="button" class="check-pill danger-selected">MD5 (blocked)</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="label-row">
+              <span style="font-size:var(--fs-sm);font-weight:500">Freshness policy</span>
+              <button type="button" class="info-tip-btn" aria-expanded="true" aria-label="Info: Freshness policy">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+              </button>
+            </div>
+            <div class="info-tip-popover" role="dialog" aria-label="Freshness policy help">
+              <div class="info-tip-head">
+                <span>Freshness policy</span>
+                <button type="button" class="ib" style="width:22px;height:22px" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+              </div>
+              <div class="info-tip-body">Controls OCSP/CRL lookup strategy: reuse L1 cache within nextUpdate, force live OCSP, or restrict to internal CRL snapshots.</div>
+            </div>
+
+            <div style="margin-top:16px">
+              <div class="drop has-file">
+                <span class="drop-file-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
+                <span class="drop-file-meta"><b>contract-2026-signed.pdf</b><span style="font-family:var(--mono);font-size:var(--fs-sm);color:var(--muted)">412.4 KB · Click to replace</span></span>
+                <button type="button" class="ib" aria-label="Clear file"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+              </div>
+            </div>
+
+            <div style="margin-top:14px">
+              <label class="switch"><input type="checkbox" checked /> Check revocation (OCSP and CRL)</label>
+              <div class="switch-sub-group">
+                <label class="switch"><input type="checkbox" checked /> Query live OCSP</label>
+                <label class="switch"><input type="checkbox" /> Require revocation data available</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g2" style="margin-top:22px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="hash-bar">
+              <div style="min-width:0">
+                <div class="a-label">Document SHA-256</div>
+                <div class="kv-val">9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</div>
+              </div>
+              <button type="button" class="a-btn quiet" style="height:var(--h-icon-btn);padding:0 10px">Copy</button>
+            </div>
+            <div class="detail-card ok">
+              <div class="row" style="justify-content:space-between">
+                <div class="row" style="gap:8px"><b>#1 Signature1</b><span class="tag strong">PAdES-BASELINE-LTA</span></div>
+                <span class="chip-s ok">Valid</span>
+              </div>
+              <div class="kv-grid">
+                <div class="kv-item"><span class="a-label">Signer</span><span class="kv-val">CN=Nguyen Van A, O=Example Corp</span></div>
+                <div class="kv-item"><span class="a-label">Integrity</span><span class="kv-val">SHA256withRSA (2048-bit) · FULL</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="drawer-spec" role="dialog" aria-label="Verification record detail">
+            <div class="drawer-spec-head">
+              <div>
+                <div style="font-size:var(--fs-lg);font-weight:600">Verification record</div>
+                <div class="drawer-spec-sub">ver_01JQ7K8M2N9X4B6C</div>
+              </div>
+              <button type="button" class="ib" aria-label="Close drawer"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </div>
+            <div class="drawer-spec-body scroll-edges">
+              <div class="row" style="justify-content:space-between">
+                <span class="chip-s ok">Valid</span>
+                <button type="button" class="a-btn quiet" style="height:var(--h-icon-btn);padding:0 10px">Copy JSON</button>
+              </div>
+              <div class="kv-grid" style="margin-top:0;padding-top:0;border-top:0">
+                <div class="kv-item"><span class="a-label">Policy · Freshness</span><span class="kv-val">vn-strict-etsi-v1 (CACHED)</span></div>
+                <div class="kv-item"><span class="a-label">Duration</span><span class="kv-val">18 ms · L1 HIT</span></div>
+              </div>
+              <p class="note" style="margin:0">Slide-over detail drawer: fixed right-hand panel (max 680px, 100vh, left hairline, <code>--shadow-pop</code>, <code>.scroll-edges</code> body) for inspecting table records without leaving the list.</p>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -1435,6 +1781,31 @@
           if (b.dataset.v) root.dataset[attr] = b.dataset.v; else delete root.dataset[attr];
         });
       });
+      var pipe = document.getElementById('pipelineSpec');
+      if (pipe) {
+        pipe.addEventListener('click', function (e) {
+          var st = e.target.closest('.pipeline-stage'); if (!st) return;
+          pipe.querySelectorAll('.pipeline-stage').forEach(function (x) {
+            var on = x === st;
+            x.classList.toggle('selected', on);
+            x.setAttribute('aria-pressed', String(on));
+          });
+          document.getElementById('piStep').textContent = st.dataset.step;
+          document.getElementById('piTitle').textContent = st.dataset.title;
+          var chip = document.getElementById('piStatus');
+          chip.className = 'chip-s ' + (st.dataset.tone || 'ok');
+          chip.textContent = st.dataset.status;
+          document.getElementById('piFinding').textContent = st.dataset.finding;
+          document.getElementById('piConfig').textContent = st.dataset.config;
+        });
+      }
+      var pills = document.getElementById('checkPillsSpec');
+      if (pills) {
+        pills.addEventListener('click', function (e) {
+          var p = e.target.closest('.check-pill'); if (!p || p.classList.contains('danger-selected')) return;
+          p.classList.toggle('selected');
+        });
+      }
       // Deep link: reference.html#theme=null-paper&density=app&font=inter
       var q = new URLSearchParams(location.hash.slice(1));
       if (q.get('theme')) { sel.value = q.get('theme'); root.dataset.theme = q.get('theme'); }

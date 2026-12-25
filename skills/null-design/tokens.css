@@ -204,11 +204,14 @@ kbd {
 }
 
 /* ======================================================================
- * Dark themes (15 alternates). Seeds only; derivation is shared.
+ * Dark themes (default + 15 alternates). Seeds only; derivation is shared.
+ * [data-theme="null"] is listed explicitly so nested theme swatches or
+ * previews stay accurate when a light theme is active on <html>.
  * null-graphite is the pre-2.2 default (warm graphite + amber accent).
  * UI seeds are tuned for contrast and may differ from the scheme's ANSI
  * colours in themes.json (which colour terminal/log text only).
  * ====================================================================== */
+[data-theme="null"] { --bg: #011627; --text: #d6deeb; --accent: #82aaff; --green: #22da6e; --amber: #addb67; --red: #f65a56; }
 [data-theme="null-graphite"] { --bg: #1b1a17; --text: #d6d0c4; --accent: #e5a04a; --green: #9ab37a; --amber: #dbc95d; --red: #e1765a; }
 [data-theme="tabby"] { --bg: #171717; --text: #cacaca; --accent: #a5c7ff; --green: #b1e969; --amber: #ebd99c; --red: #ff615a; }
 [data-theme="dracula"] { --bg: #282a36; --text: #f8f8f2; --accent: #d6acff; --green: #50fa7b; --amber: #f1fa8c; --red: #fd8a84; }

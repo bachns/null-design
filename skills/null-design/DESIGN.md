@@ -7,8 +7,9 @@ instrumentation, not like a marketing site.
 - **Values** live in `tokens.css`. **Components** live in `reference.html`
   (open it; it has a theme, density and font switcher).
 - **Origin:** the real-time log-tail monitor ([github.com/bachns/lota](https://github.com/bachns/lota), `web/`).
-  **Second implementation:** an internal exam/assessment system (React + MUI, App profile). When a product and this file disagree, fix whichever is
-  wrong and keep tokens, specimen and this file in step.
+  **Additional implementations:** an internal exam/assessment system (React and MUI, App profile)
+  and the `v-auth` digital signature verification portal (React and plain CSS tokens, App profile).
+  When a product and this file disagree, fix whichever is wrong and keep tokens, specimen and this file in step.
 
 Not to be confused with Material, Fluent, glassmorphism, neumorphism,
 neo-brutalism, or IBM Carbon (only the typeface is shared).
@@ -256,24 +257,38 @@ are **never** status-coloured.
 - Height follows `--h-control`.
 
 **Segmented control (button group).**
-- Use for **2–4** short, mutually exclusive text options (e.g. view mode, density, time range).
-- Container: `inline-flex`, `1px` `--border`, `--r-2`, `overflow: hidden`, **no inner padding**.
-- Segments: height `calc(var(--h-control) - 2px)` (or `26px` in compact toolbars), `padding: 0 10px`, `border: 0`, sentence case, `--muted` text (`--fs-sm` in Console, `--fs-md` in App), hover `--btn` + `--text`.
+- Use for **2 to 4** short, mutually exclusive text options (e.g. view mode, density, time range, table format/status filter).
+- Container: `inline-flex`, `1px` `--border`, `--r-2`, `background: var(--surface)`, `overflow: hidden`, **no inner padding**.
+- Segments: `inline-flex`, `align-items: center`, `justify-content: center`, `gap: 6px` (for an optional leading 12 to 14px stroke icon or theme swatch), `white-space: nowrap`, height `calc(var(--h-control) - 2px)` (or `26px` in compact toolbars), `padding: 0 11px`, `border: 0`, sentence case, `--muted` text (`--fs-sm` in Console, `--fs-md` in App), hover `--btn` + `--text`.
 - Dividers: `1px` `--border` between adjacent buttons (`button + button { border-left: 1px solid var(--border); }`).
 - Selected (`aria-pressed="true"`): `--accent-wash` fill, `--text` `600`. **Never** put a second 4-sided border box around the active button inside a padded wrapper.
+- **Full-width in form fields:** inside `.field` / `.fld`, set container `display: flex; width: 100%` and segments `flex: 1` so options span the column evenly.
+- **Filter bar pairing:** place 1 to 2 segmented groups side by side in a table filter toolbar next to the search input, separated by `--s-3` (`8px`).
 - For **5 or more** categories/filters, use **Tabs**, a **Select**, or **Picker + Pills** instead of a segmented bar.
 
-**Inputs & selects.**
+**Inputs and selects.**
 - Field: `--surface` fill, 1px `--border`, `--r-2/3`. Hover border is accent 55%; focus border is `--accent`.
 - Error: `--red` border with `--fs-sm` red text below.
 - Label: above the field, sentence case, `--fs-sm`/500, `--text`. Placeholder `--muted`.
-- Select chevron: Lucide `chevron-down`, 18px, `--muted`.
+- Select chevron: Lucide `chevron-down`, 15 to 18px, `--muted`.
+- **Custom select popover:** in styled apps where OS-native `<select>` menus clash with dark themes, use a trigger button (`aria-haspopup="listbox"`, `aria-expanded`) matching `.input` height and border, with a chevron that rotates `180deg` when open. The floating menu (`role="listbox"`, portalled to `body`, `max-height: 264px`, `.scroll-edges`) uses `--panel`, `1px` `--border`, `--r-3`, `--shadow-pop` and flips upward when viewport space below is tight. Items (`min-height: 32px`, `--r-2`) hover to `--btn`; the active option uses `--accent-wash`, `--accent-line`, weight `600`, and a trailing accent `Check` icon. `Esc` or outside click closes it.
 - **Date:** a native `<input type="date">` inside the input frame, with a calendar icon on the left and tabular figures.
 
 **Upload (drop zone).**
-- `--surface`, 1px **dashed** `--border`, `--r-3`, 22px padding.
-- Content: upload icon, one bold line ("Drop an .xlsx file or choose one"), and one muted line with the template and size limit.
-- Hover/drag-over: `--accent` border on `--accent-wash`.
+- Empty state: `--surface`, 1px **dashed** `--border`, `--r-3`, 22 to 24px padding. Content: 22px upload icon, one bold line ("Drop an .xlsx file or choose one"), and one muted line with accepted formats or size limit.
+- Hover / drag-over: `--accent` border on `--accent-wash`.
+- **File selected:** switch to `1px` **solid** `--accent-line` on `--accent-wash`, compact `14px` padding, left-aligned row containing a 36×36px `--panel` icon box (`--r-2`, `--accent-line`, `--accent` icon), truncated filename (`--fs-md`/600) over mono file size (`--fs-sm` `--muted`), and a quiet icon clear button (`X`).
+
+**Check pills (multi-select toggles).**
+- Compact toggleable multi-select chips for form fields (groups, scopes, algorithms) when a dropdown checkbox menu is too heavy.
+- Height `30px`, `padding: 0 10px`, `--r-2`, `1px` `--border`, `--surface`, Plex Mono `--fs-xs`, `--muted`, hover `--btn` + `--text`.
+- Selected: `--accent-line` border, `--accent-wash` fill, `--text` `600` (with an optional leading 12px `Check` icon).
+- Destructive / blocklist selection (e.g. blocked algorithms): use the `--red` status tint recipe (`--tint-fill` / `--tint-line`, `--red` text).
+
+**Contextual info popover (`(i)`).**
+- Use when a field label, section, or page title needs more than a one-line tooltip.
+- Trigger: 22×22px quiet icon button (`--r-2`, 14px Lucide `info` icon, `--muted` -> `--btn` + `--text` on hover, `--accent-wash` + `--accent` when `aria-expanded="true"`), aligned inline beside the label or title.
+- Popover: single-instance floating panel (`width: 308px`, `max-width: calc(100vw - 24px)`, `padding: 12px 14px`, `--panel`, `1px` `--border`, `--r-3`, `--shadow-pop`, viewport-clamped and auto-flipping vertically). Header shows bold `--fs-sm` title + 22px close `X` button; body carries `--fs-sm` `--muted` explanation. Opening one closes any other; `Esc` or outside click dismisses it.
 
 **Tabs.**
 - 40px high with a bottom hairline. Tab text is `--fs-md`/600 `--muted`; the active tab is `--text` with a 2px `--accent` underline.
@@ -295,7 +310,8 @@ are **never** status-coloured.
 - At most 3 on screen; auto-hide after 3.5s, except errors that need action.
 
 **Switch.** 32×18, `--r-1` track (`--border`, on = `--accent`), 14px square knob.
-The label sits to the right in sentence case.
+The label sits to the right in sentence case (optionally followed by an `(i)` info popover).
+- **Dependent sub-group:** child switches gated by a parent switch sit inside an indented column with a `1px` left `--border` rail (`margin-left` / `padding-left: var(--s-3)`), dimmed to `opacity: 0.45; pointer-events: none` when the parent is off.
 
 **Progress bar.** 6px, `--surface` track with hairline, `--accent` fill, `--r-1`.
 The label row above it shows name and `done / total` (tabular).
@@ -358,12 +374,17 @@ stepped 1.5px sparkline, no area fill.
 ### 7.3 App profile
 
 **Shell.**
-- Top bar: `--h-toolbar`, `--panel`, bottom hairline, square.
-- Sidebar: 248px, `--panel`, right hairline. Groups have eyebrow labels.
-  - Items: 36px high, 17px icon, `--fs-md`.
-  - Active item: `--accent-wash` + `--accent-line` + 3px accent bar on the left edge + accent icon + 600.
+- Top bar: `--h-toolbar`, `--panel`, bottom hairline, square, sticky at top.
+  - Brand slot matches sidebar width (`248px`) with a right hairline and hosts the brand mark plus a sidebar collapse button (`PanelLeftClose` / `PanelLeftOpen`, shortcut `[`) so desktop users can collapse the sidebar to `0` width when working with wide tables.
+  - Breadcrumb sits to the right of the brand slot (`Group › Page title`, `--muted` chevron and group, `--text`/500 page, hidden below `900px`).
+  - Right edge holds a live `StatusChip` and `--h-control` `--surface` utility buttons (e.g. refresh `R`, theme picker).
+- Sidebar: `248px`, `--panel`, right hairline, sticky below the top bar. Groups have eyebrow labels.
+  - Items: `36px` high, `17px` icon, `--fs-md`. Optional right-aligned tabular count badge (`.nav-count`: `--r-1`, `--fs-xs`, `--btn` fill, `--accent-soft` + `--text` when active).
+  - Active item: `--accent-wash` + `--accent-line` + `3px` accent bar on the left edge + accent icon + `600`.
+  - Optional sticky footer separated by a top hairline showing a compact mono status dot + version + standard code.
+- **Theme swatch (`.theme-swatch`):** in theme popovers or segmented theme pickers, render a `16×14px` split box (`--r-1`, `1px` `--border`) showing `--bg` on the left and `--accent` on the right by setting `data-theme="<id>"` directly on the swatch element (supported for all themes including explicit `[data-theme="null"]` in `tokens.css`).
 - Content: `max-width: 1440px`, padding 16/24/28px, `.page-enter` on route change.
-- Phones: the sidebar becomes a temporary drawer.
+- Phones / tablets (`≤ 900px`): the sidebar becomes a fixed slide-in drawer with a `--bg` 60% backdrop.
 
 **Page header.**
 - Optional eyebrow · title (`--fs-2xl`, `--fs-xl` on phones) + badge · muted description · actions on the right.
@@ -377,12 +398,42 @@ stepped 1.5px sparkline, no area fill.
 - Use a status colour only if the number *is* a status.
 
 **Data table.**
+- **Table toolbar:** sits above the table card (`margin-bottom: var(--s-4)`, flex wrap, `--s-3` gaps): search input with leading 14px `--muted` icon (`width: 320px`, `max-width: 100%`) + 1 to 2 segmented filter groups + optional filter/action buttons.
 - Container: `--panel`, hairline, `--r-3`, scrolls horizontally.
 - Header: `--surface`, caps `--fs-xs` `--muted`, no wrap.
-- Cells: `--fs-md`, padding 11×14, hairline rows, no zebra. Hover `--btn`, selected `--accent-wash`. Numbers tabular.
+- Cells: `--fs-md`, padding 11×14, hairline rows, no zebra. Hover `--btn`; selected row uses `--accent-wash` plus a `3px` `--accent` left border on the first cell. Numbers tabular.
+- Row actions: right-aligned `.row-actions` group of `--h-icon-btn` quiet icon buttons (`--muted` -> `--btn` + `--text` on hover; destructive action hovers to `12% --red` fill + `--red` icon).
 - **Any list that can exceed ~20 rows is paginated.**
   - 20 rows per page; reset to page 1 when a filter changes; scroll to the top on page change.
   - Pagination arrows are Lucide chevrons.
+
+**Pipeline / multi-step instrumentation rail.**
+- Use for sequential multi-stage workflows, verification pipelines, or build/processing stages (typically 4 to 6 steps) where each step carries a live status and inspectable telemetry.
+- **Single-frame container:** `--panel`, `1px` `--border`, `--r-3`, `overflow: hidden`. Never render stages as separate floating cards connected by loose arrows.
+- **Optional header strip:** `padding: 11px 16px`, bottom hairline. Left: `--fs-md`/600 heading + context `<Tag>` + optional `(i)` info popover. Right: optional mode segmented toggle (e.g. Structure / Simulate), replay icon button, and overall `StatusChip`.
+- **Optional scenario / sub-strip:** `--surface` fill, bottom hairline, eyebrow label + selectable `26px` scenario chips (`--panel`, `--border`, active `--accent-wash` + `--accent-line`).
+- **Unified hairline rail:** CSS grid `repeat(N, minmax(0, 1fr))` with flush `1px` `--border` vertical dividers between cells (`border-right: 1px solid var(--border)`).
+  - Each stage cell is a full-bleed `<button>` (`padding: 13px 15px 14px`, left-aligned, hover `--btn`) with:
+    1. **2px flush top rule (`::before`):** transparent when idle, `--accent` when selected or active, `--green` on pass, `--amber` on warn, `--red` on fail.
+    2. **Top row:** zero-padded Plex Mono tabular index (`01`, `02`, …, `--fs-xs`/600, coloured by stage state: `--muted` / `--accent` / `--green` / `--amber` / `--red`) on the left, and a 14px stroke state icon (`CheckCircle2` / `AlertTriangle` / `XCircle`, or neutral domain icon when idle) on the right.
+    3. **Title:** `--fs-md`/600 `--text`, single-line ellipsis.
+    4. **Subtitle:** `--fs-xs` `--muted`, terse `·`-separated summary (e.g. `Stream · SHA-256`, `ETSI + VN`).
+  - **Stage surface tints:** `selected` gets `--accent-wash`; `warn` and `fail` get `color-mix(in srgb, var(--c) var(--tint-fill), transparent)`; `skip` dims to `opacity: 0.45`.
+  - **Directional seam chevron:** a `17×17px` `--r-1` badge (`--panel`, `1px` `--border`, 12px `chevron-right`, `pointer-events: none`) centred directly on each vertical divider (`right: -9px; top: 50%`). Once the preceding step passes and the next step runs, tint the chevron and its border (`--tint-line`) with the next step's status colour.
+- **Flush expandable inspector:** clicking a stage toggles a `--surface` band (`padding: 12px 16px`, top hairline) showing the stage's mono step code, title, `StatusChip`, finding prose, mono config summary, quick action button, and close button.
+- **Optional telemetry footer strip:** `--surface`, top hairline, key-value metadata items (`--fs-xs`, `--muted` key + Plex Mono `--text` value) separated by `1px × 12px` `--border` vertical dividers.
+- **Responsive and compact modes:** 6 columns on desktop -> 3 columns (`≤ 1120px`, or `.compact` inside drawers, with a top hairline on row 2 and seam chevrons hidden) -> 2 columns (`≤ 640px`).
+
+**Slide-over detail drawer.**
+- Use to inspect full record details (audit entries, logs, entity breakdowns) from a table without losing list context.
+- Fixed right-hand panel (`width: 100%`, `max-width: 680px`, `height: 100vh`, `--panel`, `1px` left `--border`, `--shadow-pop`), backed by `color-mix(in srgb, var(--bg) 62%, transparent)`.
+- Header matches dialog header (`14px 20px`, bottom hairline) with `--fs-lg`/600 title, optional truncated Plex Mono `--muted` subtitle (record ID), and a quiet close `X` button.
+- Body is `flex: 1`, `overflow-y: auto`, `padding: 20px`, with `.scroll-edges`. Closes on `Esc` or backdrop click.
+
+**Key-value metadata grid, status-ruled detail card, and copyable value bar.**
+- **KV grid:** `grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))`, `--s-4` gap. Each item stacks a caps eyebrow label (`--fs-xs`/600 `--muted`) over a Plex Mono value (`--fs-sm`, `word-break: break-word`).
+- **Status-ruled detail card:** `--surface` fill, `1px` `--border`, **`3px` left border** carrying the item's status (`--green`, `--amber`, `--red`, or neutral `--border`), `--r-2`, `padding: var(--s-4)`. Top row shows item heading + neutral tags + `StatusChip`; a hairline-separated KV grid sits below.
+- **Copyable value bar:** `--surface`, `1px` `--border`, `--r-2`, `padding: 10px 12px`, flex row with eyebrow label + mono hash/token on the left and a quiet `Copy` button on the right (switches to a green `Check` icon for `1.6s` after copying).
 
 **Dialog.**
 - Surface: `--panel`, hairline, `--r-3`, `--shadow-pop`.

@@ -51,10 +51,14 @@ and follow them.
 
 ## Implementations
 
-- Real-time log-tail monitor — Console profile, Plex Sans + Mono, dark themes:
+- Real-time log-tail monitor - Console profile, Plex Sans and Mono, dark themes:
   [github.com/bachns/lota](https://github.com/bachns/lota) (`web/index.html`, `web/login.html`).
-- An internal **exam/assessment system** — App profile, Inter, 3 dark + 3 light themes,
-  React + MUI 9 (pattern in `DESIGN.md` §11).
+- An internal **exam/assessment system** - App profile, Inter, 3 dark and 3 light themes,
+  React and MUI 9 (pattern in `DESIGN.md` §11).
+- Digital signature verification portal (**v-auth**) - App profile, Plex Sans and Mono,
+  3 dark and 3 light themes, React and plain CSS tokens (pipeline rail, filter segmented
+  controls, custom select popover, info popovers, check pills, slide-over detail drawer,
+  KV detail cards).
 
 If a product and this skill disagree, the product is newer: update this skill from it
 (tokens, specimen and `DESIGN.md` together).
