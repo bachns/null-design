@@ -3,7 +3,24 @@
 Versions follow [Semantic Versioning](https://semver.org/). A change to a seed colour or a derived
 formula changes what users see, so it is at least a minor version.
 
-## 2.3.1 — 2026-12-27
+## 2.4.0 · 2026-12-27
+
+Design review fixes. Two derived formulas change, so the look shifts slightly.
+
+- Status text on its own tint now reaches 4.5:1 in all 20 themes (was as low as 3.76:1). Tints are
+  opaque and use one recipe: `--tint-fill` 10% over the new `--tint-base`. If you copied component
+  CSS, replace `transparent` or `var(--surface)` in tint fills with `var(--tint-base)`.
+- New `--muted-strong` for muted text on `--btn` (hovered rows, count badges).
+- Derived colours resolve on nested `[data-theme]` elements, so a preview of another theme is correct.
+- Controls inherit the product font instead of the browser default; `<b>` and `<strong>` use weight 600;
+  placeholders use `--muted`.
+- App profile icon buttons are 34px on phones; small glyph buttons have at least a 24px hit area.
+- Unchecked checkboxes have a visible `--muted` border. Tooltips also open on keyboard focus.
+- Specimen: toolbar controls wrap on phones instead of being cut off, off-scale font sizes removed,
+  form labels tied to their inputs, legend and bookmark added to the question palette.
+- `scripts/check-contrast.py` also checks tints and `--muted-strong`.
+
+## 2.3.1 · 2026-12-27
 
 - Plain wording: no sales language, chat phrases or stock AI words, with English and Vietnamese
   examples. Longer text goes through the `humanizer` skill when it is available.
@@ -12,7 +29,7 @@ formula changes what users see, so it is at least a minor version.
 - Copy rules: write "and", not `&`; no em dash or `--` as punctuation. Exceptions are listed in
   `DESIGN.md` §10. The skill's own files now follow both rules.
 
-## 2.3.0 — 2026-12-27
+## 2.3.0 · 2026-12-27
 
 **Renamed from LOTA to NULL. Update these when you upgrade from 2.2.0:**
 
@@ -37,14 +54,14 @@ Added:
 
 No seed colour or derived formula changed.
 
-## 2.2.0 — 2026-12-10
+## 2.2.0 · 2026-12-10
 
 - The default theme `null` now uses the Night Owl colours: canvas `#011627`, text `#d6deeb`,
   accent `#82aaff`, status `#22da6e` / `#addb67` / `#f65a56`. The old warm default moves to the
   new id `null-graphite`. `night-owl` is no longer a separate theme; `data-theme="night-owl"`
   still works and falls back to the default.
 
-## 2.1.0 — 2026-12-10
+## 2.1.0 · 2026-12-10
 
 First public release.
 

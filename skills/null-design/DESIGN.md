@@ -1,4 +1,4 @@
-# NULL design language · v2.3
+# NULL design language · v2.4
 
 An industrial, ops-console style for tools people operate all day: monitors,
 admin consoles, exam/assessment systems, dashboards. It should read like
@@ -13,6 +13,12 @@ instrumentation, not like a marketing site.
 
 Not to be confused with Material, Fluent, glassmorphism, neumorphism,
 neo-brutalism, or IBM Carbon (only the typeface is shared).
+
+**v2.4 changes:**
+- Status tints are opaque and share one recipe (`--tint-base`, `--tint-fill` 10%), so status text on
+  its own tint reaches 4.5:1 in every theme.
+- New `--muted-strong` for muted text on `--btn`. Unchecked checkboxes use a `--muted` border.
+- Derived colours also resolve on nested `[data-theme]` elements.
 
 **v2.3 changes:**
 - Renamed from LOTA to NULL, including the theme ids (`lota-*` is now `null-*`).
@@ -103,15 +109,18 @@ hue is kept and only lightness moves. The ANSI palettes in `themes.json` are unt
 | `--btn-hover` | bg 74% + text | bg 82% + text | pressed |
 | `--border` | bg 80% + text | bg 83% + text | **every** hairline |
 | `--muted` | text **70%** + bg | text **68%** + bg | secondary text, labels, idle icons (per-theme override where needed for AA) |
+| `--muted-strong` | text **90%** + bg | same | muted text on `--btn`: hovered rows, count badges |
 | `--accent-soft` | accent 16% | accent 12% | hover on accent-tinted controls, text selection |
 | `--accent-wash` | accent **7%** on surface | accent **6%** on panel | selected row / nav item fill |
 | `--accent-line` | accent 45% on border | accent 42% on border | selected border |
-| `--tint-fill` / `--tint-line` | 9% / 38% | same | the one status-tint recipe (below) |
+| `--tint-base` | bg | panel | opaque base under every status tint |
+| `--tint-fill` / `--tint-line` | 10% / 38% | same | the one status-tint recipe (below) |
 
-**Status tint recipe** for alerts, highlighted rows, answer options, timers:
-fill `color-mix(in srgb, var(--c) var(--tint-fill), var(--surface))`,
+**Status tint recipe** for chips, alerts, highlighted rows, answer options, timers:
+fill `color-mix(in srgb, var(--c) var(--tint-fill), var(--tint-base))`,
 border `color-mix(in srgb, var(--c) var(--tint-line), var(--border))`.
-Chips use 12% fill on transparent, no border.
+Chips use the same fill without the border. The fill is opaque on purpose: a transparent tint
+over `--panel` or a hovered row drops status text below 4.5:1.
 
 Selection is shown by **line, not fill**. The nav item gets a 3px accent bar and
 `--accent-line`; the wash stays faint. Large warm surfaces under an amber tint turn
@@ -238,7 +247,7 @@ the bottom row in `--accent`, the others in `--text`/`--muted` at 65–82% opaci
 
 **Status chip.**
 - Look: `--h-chip`, `--r-1`, `--fs-sm`/500 (Console: Plex Mono `--fs-xs`), **sentence case**.
-- Colour `c` comes from the state: 12% fill, no border, text `c`, 6px square dot (1px radius).
+- Colour `c` comes from the state: the tint fill, no border, text `c`, 6px square dot (1px radius).
 - The dot blinks only for "live / in progress".
 - One component owns the state→colour map (e.g. a `StatusChip` component); never hand-roll chips per page.
 
@@ -292,14 +301,14 @@ are **never** status-coloured.
 
 **Contextual info popover (`(i)`).**
 - Use when a field label, section, or page title needs more than one short visible line (rule in §10).
-- Trigger: 22×22px quiet icon button (`--r-2`, 14px Lucide `info` icon, `--muted` -> `--btn` + `--text` on hover, `--accent-wash` + `--accent` when `aria-expanded="true"`), aligned inline beside the label or title.
+- Trigger: 22×22px quiet icon button with a 28px hit area (`--r-2`, 14px Lucide `info` icon, `--muted` -> `--btn` + `--text` on hover, `--accent-wash` + `--accent` when `aria-expanded="true"`), aligned inline beside the label or title.
 - Popover: single-instance floating panel (`width: 308px`, `max-width: calc(100vw - 24px)`, `padding: 12px 14px`, `--panel`, `1px` `--border`, `--r-3`, `--shadow-pop`, viewport-clamped and auto-flipping vertically). Header shows bold `--fs-sm` title + 22px close `X` button; body carries `--fs-sm` `--muted` explanation. Opening one closes any other; `Esc` or outside click dismisses it.
 
 **Tabs.**
 - 40px high with a bottom hairline. Tab text is `--fs-md`/600 `--muted`; the active tab is `--text` with a 2px `--accent` underline.
-- An optional count badge (`--btn`, `--fs-xs`, tabular) sits after the label.
+- An optional count badge (`--btn`, `--fs-xs`, tabular) sits after the label. Its text is `--muted-strong`.
 
-**Tooltips.** `--panel`, 1px border, `--shadow-pop`, `--fs-sm`, format `Action · Key`.
+**Tooltips.** Shown on hover and on `:focus-visible`. `--panel`, 1px border, `--shadow-pop`, `--fs-sm`, format `Action · Key`.
 
 **Menus / popovers.**
 - Surface: `--panel`, 1px border, `--r-3`, `--shadow-pop`.
@@ -361,7 +370,8 @@ the controls wrap and never widen the page.
 **Picker + checkbox menu.**
 - Picker: `--h-control` button with icon, label, `n/m` badge and chevron.
 - Menu: 280px wide. Header = eyebrow + `All`/`None` text actions in accent.
-- Checkbox: 16px square, filled accent, with a bg-coloured tick.
+- Checkbox: 16px square, 1.5px `--muted` border when unchecked (`--border` is too faint for a control edge);
+  checked = filled accent with a bg-coloured tick.
 
 **Icon-button group (`.btn-group`).**
 - One `--h-control` `--surface` container (`--r-3`, `1px` `--border`, `2px` padding and gaps).
@@ -406,7 +416,7 @@ stepped 1.5px sparkline, no area fill.
 - **Table toolbar:** sits above the table card (`margin-bottom: var(--s-4)`, flex wrap, `--s-3` gaps): search input with leading 14px `--muted` icon (`width: 320px`, `max-width: 100%`) + 1 to 2 segmented filter groups + optional filter/action buttons.
 - Container: `--panel`, hairline, `--r-3`, scrolls horizontally.
 - Header: `--surface`, caps `--fs-xs` `--muted`, no wrap.
-- Cells: `--fs-md`, padding 11×14, hairline rows, no zebra. Hover `--btn`; selected row uses `--accent-wash` plus a `3px` `--accent` left border on the first cell. Numbers tabular.
+- Cells: `--fs-md`, padding 11×14, hairline rows, no zebra. Hover `--btn` with muted text at `--muted-strong`; selected row uses `--accent-wash` plus a `3px` `--accent` bar on the left edge, drawn with a pseudo-element so the text does not shift. Numbers tabular.
 - Row actions: right-aligned `.row-actions` group of `--h-icon-btn` quiet icon buttons (`--muted` -> `--btn` + `--text` on hover; destructive action hovers to `12% --red` fill + `--red` icon).
 - **Any list that can exceed ~20 rows is paginated.**
   - 20 rows per page; reset to page 1 when a filter changes; scroll to the top on page change.
@@ -423,7 +433,7 @@ stepped 1.5px sparkline, no area fill.
     2. **Top row:** zero-padded Plex Mono tabular index (`01`, `02`, …, `--fs-xs`/600, coloured by stage state: `--muted` / `--accent` / `--green` / `--amber` / `--red`) on the left, and a 14px stroke state icon (`CheckCircle2` / `AlertTriangle` / `XCircle`, or neutral domain icon when idle) on the right.
     3. **Title:** `--fs-md`/600 `--text`, single-line ellipsis.
     4. **Subtitle:** `--fs-xs` `--muted`, terse `·`-separated summary (e.g. `Stream · SHA-256`, `ETSI + VN`).
-  - **Stage surface tints:** `selected` gets `--accent-wash`; `warn` and `fail` get `color-mix(in srgb, var(--c) var(--tint-fill), transparent)`; `skip` dims to `opacity: 0.45`.
+  - **Stage surface tints:** `selected` gets `--accent-wash`; `warn` and `fail` get the status tint fill; `skip` dims to `opacity: 0.45`.
   - **Directional seam chevron:** a `17×17px` `--r-1` badge (`--panel`, `1px` `--border`, 12px `chevron-right`, `pointer-events: none`) centred directly on each vertical divider (`right: -9px; top: 50%`). Once the preceding step passes and the next step runs, tint the chevron and its border (`--tint-line`) with the next step's status colour.
 - **Flush expandable inspector:** clicking a stage toggles a `--surface` band (`padding: 12px 16px`, top hairline) showing the stage's mono step code, title, `StatusChip`, finding prose, mono config summary, quick action button, and close button.
 - **Optional telemetry footer strip:** `--surface`, top hairline, key-value metadata items (`--fs-xs`, `--muted` key + Plex Mono `--text` value) separated by `1px × 12px` `--border` vertical dividers.
@@ -482,6 +492,7 @@ This is the only place hex colours and off-scale sizes are allowed in components
   colours reach **4.5:1** against `--panel`, `--surface` and `--bg`, in every theme.
   A new or edited theme must be re-measured before it ships.
   - The measurements below are the worst case across those three surfaces.
+  - Also checked: each status colour and the accent on its own tint, and `--muted-strong` on `--btn`.
   - The last column is the CIELAB distance from the accent to the nearest status colour (target ≥ 25).
 
 | Theme | text | muted | accent | green | amber | red | accent ↔ nearest status (ΔE) |
@@ -510,7 +521,8 @@ This is the only place hex colours and off-scale sizes are allowed in components
 - Every icon-only button has an accessible name (aria-label or tooltip title).
 - Status is never colour-only: chips carry a word, palettes carry a legend, timers
   carry the time.
-- Touch targets ≥ 34px in App profile on phones.
+- Touch targets ≥ 34px in App profile on phones (`tokens.css` raises `--h-icon-btn` below 600px), and at least
+  24×24px everywhere else. Small glyph buttons extend their hit area with a pseudo-element.
 - `prefers-reduced-motion` disables animation (already in `tokens.css`).
 
 ## 10. Copy

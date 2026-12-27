@@ -1,6 +1,6 @@
 {
   "name": "null-design",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "description": "Industrial / ops-console UI language for AI agents: six seed colours, one accent, flat hairlines, IBM Plex, 19 AA-checked themes, Console and App profiles.",
   "author": { "name": "Bach Nguyen", "url": "https://github.com/bachns" },
   "homepage": "https://bachns.github.io/null-design/",

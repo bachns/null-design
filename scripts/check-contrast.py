@@ -5,6 +5,8 @@ For each [data-theme] (and the :root default) it rebuilds --panel, --surface and
 --muted the same way tokens.css does (color-mix in sRGB), then checks:
 
   * --text, --muted, --accent, --green, --amber, --red  >= 4.5:1 on --panel, --surface, --bg
+  * --green, --amber, --red, --accent, --muted >= 4.5:1 on their own opaque tint (chips, timers, cells)
+  * --muted-strong >= 4.5:1 on --btn (hovered rows, count badges)
   * --accent is at least dE 25 (CIELAB, D65) from --green, --amber and --red
 
 Usage:  python3 scripts/check-contrast.py [path/to/tokens.css] [--markdown]
@@ -68,7 +70,10 @@ def parse(css):
 
     root = re.search(r":root\s*\{(.*?)\n\}", css, re.S).group(1)
     themes["null"] = dict(seed_re.findall(root))
-    default_muted = int(muted_re.search(root).group(1))
+    derived = re.search(r":root,\s*\[data-theme\]\s*\{(.*?)\n\}", css, re.S).group(1)
+    default_muted = int(muted_re.search(derived).group(1))
+    tint = int(re.search(r"--tint-fill:\s*(\d+)%", derived).group(1))
+    strong = int(re.search(r"--muted-strong:\s*color-mix\(in srgb,\s*var\(--text\)\s*(\d+)%", derived).group(1))
 
     # The block that lists the light themes and holds their derivation.
     light_block = re.search(r"((?:\[data-theme=\"[\w-]+\"\],\s*)+\[data-theme=\"[\w-]+\"\])\s*\{(.*?)\}", css, re.S)
@@ -76,6 +81,9 @@ def parse(css):
     light_muted = int(muted_re.search(light_block.group(2)).group(1))
     panel_m = re.search(r"--panel:\s*color-mix\(in srgb,\s*var\(--bg\)\s*(\d+)%,\s*#ffffff\)", light_block.group(2))
     light_panel = int(panel_m.group(1)) if panel_m else 28
+
+    btn_re = re.compile(r"--btn:\s*color-mix\(in srgb,\s*var\(--bg\)\s*(\d+)%")
+    btn = {False: int(btn_re.search(derived).group(1)), True: int(btn_re.search(light_block.group(2)).group(1))}
 
     overrides = {}
     for name, body in re.findall(r"\[data-theme=\"([\w-]+)\"\]\s*\{([^}]*)\}", css):
@@ -90,7 +98,8 @@ def parse(css):
     for name, s in themes.items():
         is_light = name in light
         muted = overrides.get(name, light_muted if is_light else default_muted)
-        out[name] = dict(s, light=is_light, muted_pct=muted, light_panel=light_panel)
+        out[name] = dict(s, light=is_light, muted_pct=muted, light_panel=light_panel,
+                         tint=tint, strong=strong, btn=btn[is_light])
     return out
 
 
@@ -106,6 +115,15 @@ def check(name, t):
     worst = {k: min(contrast(colours[k], s) for s in surfaces.values()) for k in FOREGROUNDS}
     de = {k: delta_e(colours["accent"], colours[k]) for k in STATUS}
     problems = [f"{k} {v:.2f}:1" for k, v in worst.items() if v < MIN_CONTRAST]
+    # Text in a status colour on its own opaque tint, and muted text on --btn.
+    base = surfaces["panel"] if t["light"] else bg
+    for k in STATUS + ("accent", "muted"):
+        v = contrast(colours[k], mix(colours[k], base, t["tint"] / 100))
+        if v < MIN_CONTRAST:
+            problems.append(f"{k} on tint {v:.2f}:1")
+    v = contrast(mix(text, bg, t["strong"] / 100), mix(bg, text, t["btn"] / 100))
+    if v < MIN_CONTRAST:
+        problems.append(f"muted-strong on btn {v:.2f}:1")
     problems += [f"accent~{k} dE {v:.0f}" for k, v in de.items() if v < MIN_DELTA_E]
     return worst, de, problems
 
