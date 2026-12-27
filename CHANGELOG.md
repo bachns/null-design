@@ -3,6 +3,31 @@
 Versions follow [Semantic Versioning](https://semver.org/). A change to a seed colour or a derived
 formula changes what users see, so it is at least a minor version.
 
+## 2.3.0 — 2026-12-27
+
+**Renamed from LOTA to NULL. Update these when you upgrade from 2.2.0:**
+
+- The skill, plugin and repository are now `null-design` (was `lota-design`). Reinstall the plugin
+  under the new name.
+- Theme ids: `lota` → `null`, `lota-graphite` → `null-graphite`, `lota-paper` → `null-paper`.
+  The old ids are not kept as aliases, so change any `data-theme="lota-…"`.
+- Keyframes: `lota-blink`, `lota-pulse` and `lota-scroll-edges` now start with `null-`.
+
+Added:
+
+- Segmented control, for 2 to 4 exclusive options.
+- Toolbar controls on one shared height: search, icon-prefixed select and icon-button group.
+- Table toolbar with search and segmented filters; row actions.
+- Pipeline rail for multi-step workflows, with a stage inspector and compact modes.
+- Slide-over detail drawer, key-value grid, status-ruled detail card and copyable value bar.
+- Check pills, contextual info popover, custom select popover and dependent switch groups.
+- File-selected state for the upload field.
+- App shell: collapsible sidebar, breadcrumb, nav count badges and theme swatches.
+- `[data-theme="null"]` is listed explicitly in `tokens.css`, so a nested preview of the default
+  theme is correct while another theme is active on the page.
+
+No seed colour or derived formula changed.
+
 ## 2.2.0 — 2026-12-10
 
 - The default theme `null` now uses the Night Owl colours: canvas `#011627`, text `#d6deeb`,

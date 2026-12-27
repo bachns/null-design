@@ -1,4 +1,4 @@
-# NULL design language — v2.2
+# NULL design language — v2.3
 
 An industrial, ops-console style for tools people operate all day: monitors,
 admin consoles, exam/assessment systems, dashboards. It should read like
@@ -13,6 +13,11 @@ instrumentation, not like a marketing site.
 
 Not to be confused with Material, Fluent, glassmorphism, neumorphism,
 neo-brutalism, or IBM Carbon (only the typeface is shared).
+
+**v2.3 changes:**
+- Renamed from LOTA to NULL, including the theme ids (`lota-*` is now `null-*`).
+- New specs: segmented control, toolbar controls, table toolbar, check pills, info popover, custom
+  select popover, pipeline rail, slide-over drawer, and key-value detail cards.
 
 **v2.2 changes:**
 - The default theme `null` uses the Night Owl colours; the old warm default is now `null-graphite`.
