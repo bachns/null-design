@@ -1,4 +1,4 @@
-# NULL design language — v2.3
+# NULL design language · v2.3
 
 An industrial, ops-console style for tools people operate all day: monitors,
 admin consoles, exam/assessment systems, dashboards. It should read like
@@ -57,7 +57,7 @@ neo-brutalism, or IBM Carbon (only the typeface is shared).
 
 One language, two densities. Pick per product, not per screen.
 
-| | **Console** (default) | **App** — `data-density="app"` |
+| | **Console** (default) | **App** (`data-density="app"`) |
 | :-- | :-- | :-- |
 | For | monitors, log viewers, toolbars-first tools | admin, forms, data entry, exams, reports |
 | Body text | `--fs-sm` 12px | `--fs-md` 13px |
@@ -163,7 +163,7 @@ One 7-step scale; the profile only decides which step is body.
 | `--fs-xs` | 11px | eyebrows, table headers, captions, kbd, counters |
 | `--fs-sm` | 12px | **Console body**; App hints, field labels, chips, pagination, tooltips |
 | `--fs-md` | 13px | **App body**, buttons, inputs, table cells, alerts, tabs, section titles |
-| `--fs-lg` | 15px | dialog / card titles, wordmark, sign-in inputs & button, exam question text |
+| `--fs-lg` | 15px | dialog / card titles, wordmark, sign-in inputs and button, exam question text |
 | `--fs-xl` | 18px | section titles, page title on phones |
 | `--fs-2xl` | 22px | page title |
 | `--fs-3xl` | 28px | KPI numbers, sign-in headline |
@@ -291,7 +291,7 @@ are **never** status-coloured.
 - Destructive / blocklist selection (e.g. blocked algorithms): use the `--red` status tint recipe (`--tint-fill` / `--tint-line`, `--red` text).
 
 **Contextual info popover (`(i)`).**
-- Use when a field label, section, or page title needs more than a one-line tooltip.
+- Use when a field label, section, or page title needs more than one short visible line (rule in §10).
 - Trigger: 22×22px quiet icon button (`--r-2`, 14px Lucide `info` icon, `--muted` -> `--btn` + `--text` on hover, `--accent-wash` + `--accent` when `aria-expanded="true"`), aligned inline beside the label or title.
 - Popover: single-instance floating panel (`width: 308px`, `max-width: calc(100vw - 24px)`, `padding: 12px 14px`, `--panel`, `1px` `--border`, `--r-3`, `--shadow-pop`, viewport-clamped and auto-flipping vertically). Header shows bold `--fs-sm` title + 22px close `X` button; body carries `--fs-sm` `--muted` explanation. Opening one closes any other; `Esc` or outside click dismisses it.
 
@@ -466,7 +466,7 @@ stepped 1.5px sparkline, no area fill.
 **Print.** Reports print on white with fixed print greys, A4, regardless of theme.
 This is the only place hex colours and off-scale sizes are allowed in components.
 
-## 8. Layout & density
+## 8. Layout and density
 
 - Spacing scale: 4 · 6 · 8 · 12 · 16 · 20 · 24 · 32 (`--s-1…8`).
 - Console: full-bleed shell, toolbar + popovers; prefer popovers to sidebars.
@@ -520,6 +520,26 @@ This is the only place hex colours and off-scale sizes are allowed in components
 - Empty states say what is missing and what to do next. No exclamation marks,
   no emoji, no "Oops".
 - `·` as separator, `…` for ellipsis, `Action · Key` for shortcuts.
+- **Explanations:** keep visible explanation to one short line per field, section or page title, and
+  omit it when the label is already clear. Never repeat the label.
+  - Put anything longer (definitions, rationale, formulas, policy) behind an `(i)` info popover
+    (§7.1) beside the label or title. At most one `(i)` per label, and none without useful content.
+  - Never hide what people need in order to act: errors, warnings, consequences of a destructive
+    action, required formats and limits stay visible.
+- **Plain wording:** interface text must not read as AI-generated or promotional.
+  - State the fact or the action. No "not just X but Y" contrasts, no closing line that repeats the
+    point, no groups of three added for rhythm.
+  - No sales or inflated words (seamless, powerful, robust, effortless, unlock, elevate; in
+    Vietnamese: "liền mạch", "mạnh mẽ", "toàn diện", "tối ưu hóa trải nghiệm", "nâng tầm").
+  - No chat phrases ("Let's get started", "Great news", "Hãy cùng khám phá").
+  - Name the specific thing: "Export 24 rows", not "Manage your data with ease".
+  - If the `humanizer` skill is available, run it on longer text (help, `(i)` content, empty states,
+    emails, docs). Product terms, labels and the rules in this section take precedence.
+- Write "and", not `&`, in labels, headings and prose ("và" in Vietnamese). Keep `&` only in
+  proper names and set terms (R&D, Q&A), code and URLs.
+- No em dash (`—`) or `--` in UI text or prose. Use a full stop, comma, colon or parentheses, and
+  `·` between short metadata items. Exceptions: a lone `—` for an empty table cell, `--` in code
+  (CSS variables, CLI flags), and the en dash in number ranges (`1–20`).
 - Keep domain terms consistent: pick one word for each concept (e.g. the people taking
   an exam) and use it everywhere; scores as `60/100 points`, never `60%` when the scale is points.
 
@@ -548,7 +568,7 @@ on `<html>`, copy component CSS from `reference.html`.
   - Set `MuiAlert.defaultProps.iconMapping`, `MuiSelect.defaultProps.IconComponent` and
     `MuiTablePagination.defaultProps.slots.actions` to icons from this module.
   - Pass notistack `iconVariant` from the same module.
-- **MUI 9 class names:** variant and colour are two classes —
+- **MUI 9 class names:** variant and colour are two classes:
   `&.MuiButton-outlined.MuiButton-colorWarning`, `&.MuiAlert-standard.MuiAlert-colorError`.
   The old compound classes (`outlinedWarning`, `containedError`, `standardError`) no
   longer exist and silently do nothing.
@@ -578,6 +598,9 @@ on `<html>`, copy component CSS from `reference.html`.
 - No second accent hue; no status colours as decoration, categories, roles or chart series.
 - No caps outside eyebrows and table headers; no uppercase buttons or chips.
 - No font sizes outside the scale; no weights 300/800+; no CDN fonts; no emoji.
+- No explanatory paragraphs under titles, labels or fields; move them behind `(i)` (§10).
+- No sales language, chat phrases or stock AI wording in any text (§10).
+- No `&` for "and", and no em dash or `--` as punctuation (exceptions in §10).
 - No filled icon sets and no mixing of icon families.
 - No hard-coded hex in components (print styles excepted).
 - No unpaginated long lists, no horizontal page scroll, no full-page spinners for tables.
@@ -593,5 +616,8 @@ on `<html>`, copy component CSS from `reference.html`.
 - [ ] Icons all come from the one stroke set; no `@mui/icons-material` or other icon packs.
 - [ ] Icon buttons are named and tooltipped; `:focus-visible` is visible; reduced motion is respected.
 - [ ] Dialog actions always visible, with a scroll-edge fade; long lists paginated; loading shows skeletons; empty states written.
+- [ ] Visible explanations are one short line at most; longer ones sit behind `(i)`; errors, warnings, required formats and limits stay visible.
+- [ ] Text is plain and specific, with no sales or stock AI wording; longer text has been through `humanizer` if available.
+- [ ] Visible text has no `&` for "and" and no em dash or `--` as punctuation (exceptions in §10).
 - [ ] Looks right in `null` and one light theme, at 1440 / 1024 / 820 / 390px.
 - [ ] Compared side by side with `reference.html` in the same theme and density.

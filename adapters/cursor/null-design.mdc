@@ -20,4 +20,10 @@ language, vendored at `design/null-design/`. Before writing or changing any inte
 6. No gradients, glows, blur panels, pill shapes or emoji; corner radius at most 6px.
 7. Text, muted, accent and status colours reach 4.5:1 in every theme
    (check with `scripts/check-contrast.py` from the null-design repo).
-8. Finish with the checklist in `DESIGN.md` §13.
+8. In UI text and prose write "and" ("và" in Vietnamese), not `&`, and use no em dash (`—`) or
+   `--` as punctuation. Exceptions: names like R&D, code, and a lone `—` in an empty table cell.
+9. Visible explanation is one short line at most; put anything longer behind an `(i)` info popover.
+   Errors, warnings, destructive consequences, required formats and limits stay visible.
+10. Plain, specific wording: no sales language ("seamless", "powerful"), chat phrases ("Let's get
+    started") or stock AI words. See `DESIGN.md` §10.
+11. Finish with the checklist in `DESIGN.md` §13.

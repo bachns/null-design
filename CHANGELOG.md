@@ -3,6 +3,15 @@
 Versions follow [Semantic Versioning](https://semver.org/). A change to a seed colour or a derived
 formula changes what users see, so it is at least a minor version.
 
+## 2.3.1 — 2026-12-27
+
+- Plain wording: no sales language, chat phrases or stock AI words, with English and Vietnamese
+  examples. Longer text goes through the `humanizer` skill when it is available.
+- Explanations: one short visible line at most; longer text goes behind an `(i)` info popover.
+  Errors, warnings, destructive consequences, required formats and limits stay visible.
+- Copy rules: write "and", not `&`; no em dash or `--` as punctuation. Exceptions are listed in
+  `DESIGN.md` §10. The skill's own files now follow both rules.
+
 ## 2.3.0 — 2026-12-27
 
 **Renamed from LOTA to NULL. Update these when you upgrade from 2.2.0:**

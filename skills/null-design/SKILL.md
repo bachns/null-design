@@ -1,6 +1,6 @@
 ---
 name: null-design
-description: Apply the NULL "industrial / ops-console" UI language (v2.3) — six seed colours with everything else derived, one accent per theme, flat 1px hairlines, near-square corners (≤6px), no gradients or glows; IBM Plex Sans (or Inter) + IBM Plex Mono; one Lucide stroke icon set; a 7-step type scale; AA contrast in every dark and light theme; a dense Console profile and a roomier App profile for admin/forms. Use when building or restyling an interface (dashboard, monitoring or admin tool, exam/assessment app, log viewer, toolbar, form, dialog, table, settings panel) to match NULL, or when asked for a design that "doesn't look AI-made", "industrial", "ops console", "terminal-like" or "like NULL".
+description: Apply the NULL "industrial / ops-console" UI language (v2.3). Six seed colours with everything else derived, one accent per theme, flat 1px hairlines, near-square corners (≤6px), no gradients or glows; IBM Plex Sans (or Inter) + IBM Plex Mono; one Lucide stroke icon set; a 7-step type scale; AA contrast in every dark and light theme; a dense Console profile and a roomier App profile for admin/forms. Use when building or restyling an interface (dashboard, monitoring or admin tool, exam/assessment app, log viewer, toolbar, form, dialog, table, settings panel) to match NULL, or when asked for a design that "doesn't look AI-made", "industrial", "ops console", "terminal-like" or "like NULL".
 ---
 
 # NULL design (v2.3)
@@ -48,6 +48,14 @@ and follow them.
 - Dialog actions always visible with a scroll-edge fade; lists longer than ~20 rows paginated;
   skeletons for loading; no horizontal page scroll.
 - Copy in the product's language, sentence case, terse; shortcuts as `Action · Key`.
+- Visible explanation is one short line at most; anything longer goes behind an `(i)` info popover.
+  Errors, warnings, destructive consequences, required formats and limits always stay visible
+  (`DESIGN.md` §10).
+- Plain, specific wording: no sales language, chat phrases or stock AI words. Run the `humanizer`
+  skill on longer text if it is available; product terms and labels stay as they are
+  (`DESIGN.md` §10).
+- Write "and" ("và" in Vietnamese), not `&`; no em dash (`—`) or `--` as punctuation. Exceptions:
+  names like R&D, code, and a lone `—` in an empty table cell (`DESIGN.md` §10).
 
 ## Implementations
 
