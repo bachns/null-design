@@ -1,4 +1,4 @@
-# NULL design language · v2.4
+# NULL design language · v2.5
 
 An industrial, ops-console style for tools people operate all day: monitors,
 admin consoles, exam/assessment systems, dashboards. It should read like
@@ -13,6 +13,11 @@ instrumentation, not like a marketing site.
 
 Not to be confused with Material, Fluent, glassmorphism, neumorphism,
 neo-brutalism, or IBM Carbon (only the typeface is shared).
+
+**v2.5 changes:**
+- Form controls no longer use browser-drawn popups: new `controls.js`, with specs in §7.1 for select,
+  combobox, date, month, date range, time, checkbox, radio, range, number, textarea, password, tag
+  input, one-time code, read-only and disabled fields.
 
 **v2.4 changes:**
 - Status tints are opaque and share one recipe (`--tint-base`, `--tint-fill` 10%), so status text on
@@ -285,8 +290,59 @@ are **never** status-coloured.
 - Error: `--red` border with `--fs-sm` red text below.
 - Label: above the field, sentence case, `--fs-sm`/500, `--text`. Placeholder `--muted`.
 - Select chevron: Lucide `chevron-down`, 15 to 18px, `--muted`.
-- **Custom select popover:** in styled apps where OS-native `<select>` menus clash with dark themes, use a trigger button (`aria-haspopup="listbox"`, `aria-expanded`) matching `.input` height and border, with a chevron that rotates `180deg` when open. The floating menu (`role="listbox"`, portalled to `body`, `max-height: 264px`, `.scroll-edges`) uses `--panel`, `1px` `--border`, `--r-3`, `--shadow-pop` and flips upward when viewport space below is tight. Items (`min-height: 32px`, `--r-2`) hover to `--btn`; the active option uses `--accent-wash`, `--accent-line`, weight `600`, and a trailing accent `Check` icon. `Esc` or outside click closes it.
-- **Date:** a native `<input type="date">` inside the input frame, with a calendar icon on the left and tabular figures.
+- Text starts 10px from the frame in every single-line field, at `--fs-body`.
+- **Read-only:** transparent fill, `--border`, full `--text`, selectable; add "(read-only)" to the label. **Disabled:** `--btn` fill, `--muted` text, `not-allowed` cursor. Prefer read-only when people may need to read or copy the value.
+- **Required and optional:** mark the smaller group in words, "(optional)" or "(required)", in `--muted` after the label. No bare asterisk.
+- **Autofill:** covered with `--surface` in `tokens.css`, so filled fields keep the theme.
+- **Browser popups:** page CSS cannot restyle the popup of `<select>`, `<datalist>` or `<input type="date">`, `month`, `week`, `time` and `color`. It takes its colours, corners, language and first weekday from the browser and OS. On desktop, use the NULL panels in `controls.js`; on touch devices (`(hover: none) and (pointer: coarse)`), keep the system pickers for select, date, month and time.
+
+**Select.**
+- Everywhere, including the Console toolbar and settings panels: a plain `<select>` upgraded by `controls.js`. The `<select>` stays in the form as the value source.
+- Trigger: same height, fill and border as an input; `chevron-down` rotates `180deg` when open. Its width is that of the longest option, so toolbars do not shift.
+- List (`role="listbox"`, top layer, `max-height: 264px`, so a cut-off row shows there is more): `--panel`, `1px` `--border`, `--r-3`, `--shadow-pop`; flips upward when space below is tight.
+- Options: `min-height: 32px`, `--r-2`, hover `--btn`. Selected: `--accent-wash`, `--accent-line`, `600`, trailing accent `check`. Keyboard position: `--btn` with a `--muted` border. Unavailable: `--muted` with a line through. Group names: `--fs-xs`/600 `--muted`, sentence case.
+- Keys: arrows, `Home`/`End`, typing to jump, `Enter` or `Space` to choose, `Esc` to close.
+
+**Combobox.** For lists longer than about 12 options, or when free text is allowed.
+- An `.inp` frame around `<input list>`. Filtering ignores case and accents ("da nang" finds "Đà Nẵng"). An empty result says "No matches".
+- `data-strict` accepts list values only and shows the usual field error otherwise.
+
+**Checkbox and radio.**
+- 16px, `1.5px` `--muted` border on `--surface`; checked = `--accent` fill with an `--on-accent` tick (radio: an accent ring and dot). Radio is round, the one exception to near-square corners.
+- Centre the mark with layout (grid), never with pixel offsets: a `1.5px` border is rounded to 1px on many screens.
+- Partly selected parent: `--accent` fill with a dash. Children sit under it behind a `1px` rail.
+- The label is on the right and clickable, row at least 28px (34px at ≤ 600px). A consent checkbox starts unchecked.
+- Radio: 2 to 5 options that need a line of explanation each. Short options use the segmented control; longer lists use a select. Always start with a default. On/off that applies at once is a switch.
+
+**Range.**
+- 4px `--btn-hover` track, `--accent` fill (an element, not a gradient), 12×18px `--r-1` accent thumb, and the value with its unit in mono on the right.
+- Only for approximate values. Use a number field when the exact value matters.
+
+**Text field with attachments (`.inp`).** One frame holds the input, units and icon buttons.
+- Unit or prefix: `--panel` cell, mono `--fs-sm` `--muted`, one `--border` divider (`ms`, `MB`, `https://`). The unit is never part of the value.
+- Icon buttons: 30px wide, `--muted`, hover `--btn`.
+- **Password:** an `eye` button to show or hide it; hidden again on submit. Never block paste.
+- **Secret or API key:** read-only mono, masked by default, with show and copy buttons. Copy confirms with a green `check` for 1.8 s and a screen-reader message.
+
+**Textarea.** Starts at 64px, grows with the text to 240px, then scrolls; resizes vertically only. With a limit, show `46 / 120` below on the right. Over the limit, keep the text and show an error; never cut it silently.
+
+**Tag input.** For several emails, domains or IDs. Items are 24px mono tags (`--panel`, `--border`, `--r-1`) with a remove button. `Enter`, comma or leaving the field adds; `Backspace` in an empty field removes the last; pasted lists are split. Invalid items stay in the field with an error.
+
+**One-time code.** One input, mono `--fs-2xl` with wide tracking, `autocomplete="one-time-code"`, digits only on paste. Not six separate boxes: they break paste, autofill and screen readers.
+
+**Date picker.** Markup and CSS are in `reference.html` section 5, the script in `controls.js`.
+- Field: `.input` frame, Plex Mono tabular figures, typing allowed, `calendar` icon button on the right. The placeholder shows the format (`dd/mm/yyyy`). Submit ISO `yyyy-mm-dd`. A wrong format or a date outside `min` and `max` gives the usual field error.
+- Panel: `--panel`, `1px` `--border`, `--r-3`, `--shadow-pop`, 10px padding, in the top layer (`popover`), flips upward when space is tight. Always 6 week rows, so its height never changes.
+- Day cells: 32×32px (36px at ≤ 600px), `--r-2`, hover `--btn`. Selected: solid `--accent` + `--on-accent`/600. Today: 1px `--muted` outline only. Other months: `--muted`. Unavailable: `--muted` with a line through. Weekends look like any other day; `--red` stays an error colour.
+- Header: previous and next buttons around a title button that switches to a 12-month grid. Footer: "Today", and "Clear" when the field is optional.
+- Language: month names, weekday names and date order come from the page `lang`, through `Intl`. Weeks start on Monday unless the product's region says otherwise.
+- Keyboard: arrows move by day or week, `Home`/`End` by week edge, `PageUp`/`PageDown` by month (`Shift` for year), `Enter` chooses, `Esc` closes and returns focus to the field.
+- **Month:** the same panel, 12-month grid only.
+- **Date range:** two linked date fields. Choosing a start opens the end field; days before the start are unavailable; days between use `--accent-wash`.
+
+**Time.** A mono `HH:MM` 24-hour text field with a `clock` button that lists 30-minute steps (`data-slots`). Typing any minute is allowed; `930` becomes `09:30`.
+
+**Number field.** Hide the browser spinner. Put `minus` and `plus` buttons (30px wide, `--border` dividers) at the right of the frame; `↑`/`↓` keep working in the input. Leave the buttons out for values people type rather than nudge (ports, IDs).
 
 **Upload (drop zone).**
 - Empty state: `--surface`, 1px **dashed** `--border`, `--r-3`, 22 to 24px padding. Content: 22px upload icon, one bold line ("Drop an .xlsx file or choose one"), and one muted line with accepted formats or size limit.
@@ -359,7 +415,7 @@ the controls wrap and never widen the page.
   shortcut hint (hidden on `:focus` or when non-empty), expands on focus (`170px` → `230px`),
   `accent 60%` border when active.
 - **Icon-prefixed select (`.rate-select`):** `--h-control` `--surface` frame with a leading
-  `--muted` icon and a borderless transparent `<select>` inside; highlights the outer frame
+  `--muted` icon and a borderless transparent select (§7.1) inside; highlights the outer frame
   with `--accent` via `:focus-within`.
 
 **Pills.**
@@ -558,7 +614,12 @@ This is the only place hex colours and off-scale sizes are allowed in components
 ## 11. Implementation notes
 
 **Plain HTML/CSS:** link `tokens.css`, set `data-theme` / `data-density` / `data-font`
-on `<html>`, copy component CSS from `reference.html`.
+on `<html>`, copy component CSS from `reference.html`, and load `controls.js` for form controls.
+Call `NullControls.init(element)` after adding markup later.
+
+**React and other frameworks:** do not run `controls.js` on markup the framework renders, since it adds
+elements the framework does not know about. Port the behaviour into components and keep the same classes,
+roles and keys.
 
 **React + MUI:**
 - **Theme:** build the MUI theme from the same seed table (`themes.ts`, with `mutedMix` where a theme overrides `--muted`).
@@ -613,6 +674,7 @@ on `<html>`, copy component CSS from `reference.html`.
 - No explanatory paragraphs under titles, labels or fields; move them behind `(i)` (§10).
 - No sales language, chat phrases or stock AI wording in any text (§10).
 - No `&` for "and", and no em dash or `--` as punctuation (exceptions in §10).
+- No browser-drawn select, date, month or time popups, checkboxes, radios, sliders or number spinners on desktop; use the §7.1 patterns.
 - No filled icon sets and no mixing of icon families.
 - No hard-coded hex in components (print styles excepted).
 - No unpaginated long lists, no horizontal page scroll, no full-page spinners for tables.
@@ -626,6 +688,7 @@ on `<html>`, copy component CSS from `reference.html`.
 - [ ] Every font size is a scale token; caps only on eyebrows and table headers.
 - [ ] Fonts come from `fonts/`, one sans face per product, numbers tabular.
 - [ ] Icons all come from the one stroke set; no `@mui/icons-material` or other icon packs.
+- [ ] No field opens a browser-styled popup or shows a browser-styled checkbox, radio, slider or spinner on desktop.
 - [ ] Icon buttons are named and tooltipped; `:focus-visible` is visible; reduced motion is respected.
 - [ ] Dialog actions always visible, with a scroll-edge fade; long lists paginated; loading shows skeletons; empty states written.
 - [ ] Visible explanations are one short line at most; longer ones sit behind `(i)`; errors, warnings, required formats and limits stay visible.

@@ -3,6 +3,19 @@
 Versions follow [Semantic Versioning](https://semver.org/). A change to a seed colour or a derived
 formula changes what users see, so it is at least a minor version.
 
+## 2.5.0 · 2026-12-28
+
+- New `controls.js` (no dependencies) upgrades plain HTML inputs to NULL panels, because CSS cannot
+  restyle browser popups. Touch devices keep the system pickers for select, date, month and time.
+- Select: one pattern everywhere, including the Console toolbar, which used a native `<select>`.
+- Date picker, month picker and linked date range. Names and date order follow the page language. The
+  old rule asked for a bare `<input type="date">`.
+- New specs: checkbox (with partly selected), radio, range, number field, combobox, time, textarea with
+  counter, password, units and prefixes, API key, tag input, one-time code, read-only and disabled
+  fields, required and optional marks.
+- `tokens.css`: autofilled fields keep the theme instead of the browser's own fill.
+- Text in single-line fields and text areas starts 10px from the frame (some were 12px).
+
 ## 2.4.0 · 2026-12-27
 
 Design review fixes. Two derived formulas change, so the look shifts slightly.

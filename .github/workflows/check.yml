@@ -26,5 +26,5 @@ jobs:
       - name: No banned styles in the specimen or tokens
         run: |
           ! grep -nE 'backdrop-filter|filter: *blur|(linear|radial|conic)-gradient' \
-              skills/null-design/tokens.css skills/null-design/reference.html \
+              skills/null-design/tokens.css skills/null-design/reference.html skills/null-design/controls.js \
             | grep -v 'mask-image'

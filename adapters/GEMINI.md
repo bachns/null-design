@@ -20,4 +20,6 @@ language, vendored at `design/null-design/`. Before writing or changing any inte
    Errors, warnings, destructive consequences, required formats and limits stay visible.
 10. Plain, specific wording: no sales language ("seamless", "powerful"), chat phrases ("Let's get
     started") or stock AI words. See `DESIGN.md` §10.
-11. Finish with the checklist in `DESIGN.md` §13.
+11. On desktop, no browser-drawn select, date or time popups, checkboxes, radios, sliders or number
+    spinners: use `reference.html` sections 5 and 6 with `controls.js`.
+12. Finish with the checklist in `DESIGN.md` §13.

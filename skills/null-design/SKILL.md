@@ -1,9 +1,9 @@
 ---
 name: null-design
-description: Apply the NULL "industrial / ops-console" UI language (v2.4). Six seed colours with everything else derived, one accent per theme, flat 1px hairlines, near-square corners (≤6px), no gradients or glows; IBM Plex Sans (or Inter) + IBM Plex Mono; one Lucide stroke icon set; a 7-step type scale; AA contrast in every dark and light theme; a dense Console profile and a roomier App profile for admin/forms. Use when building or restyling an interface (dashboard, monitoring or admin tool, exam/assessment app, log viewer, toolbar, form, dialog, table, settings panel) to match NULL, or when asked for a design that "doesn't look AI-made", "industrial", "ops console", "terminal-like" or "like NULL".
+description: Apply the NULL "industrial / ops-console" UI language (v2.5). Six seed colours with everything else derived, one accent per theme, flat 1px hairlines, near-square corners (≤6px), no gradients or glows; IBM Plex Sans (or Inter) + IBM Plex Mono; one Lucide stroke icon set; a 7-step type scale; AA contrast in every dark and light theme; a dense Console profile and a roomier App profile for admin/forms. Use when building or restyling an interface (dashboard, monitoring or admin tool, exam/assessment app, log viewer, toolbar, form, dialog, table, settings panel) to match NULL, or when asked for a design that "doesn't look AI-made", "industrial", "ops console", "terminal-like" or "like NULL".
 ---
 
-# NULL design (v2.4)
+# NULL design (v2.5)
 
 A complete, already-approved visual language. Do not reinvent it: load the files
 and follow them.
@@ -15,6 +15,7 @@ and follow them.
 | `DESIGN.md` | Principles, the two profiles, colour/theme rules, typography, every component spec, accessibility (with measured contrast per theme), MUI notes, Do/Don't, checklist. **Read first.** |
 | `tokens.css` | All variables: seeds, derived surfaces, type, radii, sizes, spacing, motion; `data-density="app"`, `data-font="inter"`; 16 dark + 4 light `[data-theme]` blocks; base styles (focus, scrollbars, keyframes, reduced motion). Copy into the project. |
 | `reference.html` | Live specimen. Open it and use its switcher (theme · density · sans) or deep-link `reference.html#theme=null-paper&density=app&font=inter`. Copy component CSS from its `<style>` block. |
+| `controls.js` | Behaviour for form controls, no dependencies: select, combobox, date, month, time, date range, tags, password, copy. Copy it with the CSS; in React, port it (`DESIGN.md` §11). |
 | `themes.json` | 16-colour ANSI palettes for the dark themes (terminal/log colouring, theme pickers). |
 | `fonts/` | Self-hosted IBM Plex Sans + Mono and Inter (latin + vietnamese) and `fonts.css`. |
 
@@ -47,6 +48,9 @@ and follow them.
   fonts self-hosted, never a CDN.
 - Dialog actions always visible with a scroll-edge fade; lists longer than ~20 rows paginated;
   skeletons for loading; no horizontal page scroll.
+- No browser-drawn select, date or time popups, checkboxes, radios, sliders or number spinners on
+  desktop: CSS cannot theme the popups. Use `reference.html` sections 5 and 6 with `controls.js`
+  (`DESIGN.md` §7.1).
 - Copy in the product's language, sentence case, terse; shortcuts as `Action · Key`.
 - Visible explanation is one short line at most; anything longer goes behind an `(i)` info popover.
   Errors, warnings, destructive consequences, required formats and limits always stay visible

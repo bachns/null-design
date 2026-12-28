@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NULL design reference · v2.4</title>
-  <!-- Specimen of the NULL design language (v2.4). All values come from ./tokens.css
+  <title>NULL design reference · v2.5</title>
+  <!-- Specimen of the NULL design language (v2.5). All values come from ./tokens.css
        (which also loads ./fonts/fonts.css). Use the switcher to see every theme,
        both density profiles and both sans faces. -->
   <link rel="stylesheet" href="./tokens.css" />
@@ -612,10 +612,6 @@
     .field select {
       width: 100%;
     }
-    .field input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-    }
     .swatches {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
@@ -958,9 +954,9 @@
     .dlg-c { padding: 20px; overflow-y: auto; flex: 1 1 auto; min-height: 0; display: grid; gap: 14px; }
     .dlg-a { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; background: var(--surface); border-top: 1px solid var(--border); }
     .fld { display: grid; gap: 6px; align-content: start; }
-    .fld input, .fld textarea { width: 100%; height: var(--h-control); padding: 0 12px; background: var(--surface); color: var(--text);
+    .fld input, .fld textarea { width: 100%; height: var(--h-control); padding: 0 10px; background: var(--surface); color: var(--text);
       border: 1px solid var(--border); border-radius: var(--r-2); font: inherit; font-size: var(--fs-body); transition: border-color var(--t-fast); }
-    .fld textarea { height: auto; min-height: 64px; padding: 8px 12px; resize: vertical; }
+    .fld textarea { height: auto; min-height: 64px; padding: 8px 10px; resize: vertical; }
     .fld input:hover, .fld textarea:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
     .fld input:focus, .fld textarea:focus { outline: none; border-color: var(--accent); }
     .fld.err input { border-color: var(--red); }
@@ -1049,10 +1045,68 @@
     .drop:hover { border-color: var(--accent); background: var(--accent-wash); }
     .drop .icon { width: 22px; height: 22px; }
     .drop b { color: var(--text); font-weight: 600; font-size: var(--fs-md); }
-    .date { display: inline-flex; align-items: center; gap: 8px; height: var(--h-control); padding: 0 10px; border: 1px solid var(--border); border-radius: var(--r-2);
-      background: var(--surface); color: var(--text); }
-    .date input { border: 0; background: transparent; color: inherit; font: inherit; font-size: var(--fs-md); font-variant-numeric: tabular-nums; }
-    .date .icon { width: 15px; height: 15px; color: var(--muted); }
+    .date { display: inline-flex; align-items: center; height: var(--h-control); min-width: 148px; border: 1px solid var(--border); border-radius: var(--r-2);
+      background: var(--surface); color: var(--text); transition: border-color var(--t-fast); }
+    .date:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    .date:focus-within { border-color: var(--accent); }
+    .date.err { border-color: var(--red); }
+    .date input { flex: 1; min-width: 0; width: 100%; height: 100%; padding: 0 0 0 10px; border: 0; outline: 0; background: transparent; color: inherit;
+      font-family: var(--mono); font-size: var(--fs-body); font-variant-numeric: tabular-nums; }
+    .date input[type="date"] { padding-right: 10px; }
+    .date-btn { flex: none; width: 30px; height: 100%; padding: 0; border: 0; border-radius: var(--r-1); background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+    .date-btn:hover { background: var(--btn); color: var(--text); }
+    .date-btn[aria-expanded="true"] { background: var(--accent-wash); color: var(--accent); }
+    .date-btn:focus-visible { outline-offset: -2px; }
+    .date-btn .icon { width: 15px; height: 15px; }
+
+    /* Calendar: replaces the browser's own popup, which page CSS cannot restyle */
+    .cal { --cal-cell: 32px; width: max-content; margin: 0; padding: 10px; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-3);
+      box-shadow: var(--shadow-pop); font-size: var(--fs-sm); }
+    .cal[popover] { position: fixed; inset: auto; }
+    .cal.inline { margin-top: 6px; }
+    .cal button { font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: var(--r-2); cursor: pointer;
+      transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast); }
+    .cal button:hover { background: var(--btn); }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 6px; }
+    .cal-head .cal-nav { width: var(--cal-cell); height: var(--cal-cell); padding: 0; display: grid; place-items: center; color: var(--muted); }
+    .cal-head .cal-nav:hover { color: var(--text); }
+    .cal .icon { width: 15px; height: 15px; }
+    .cal-title { display: inline-flex; align-items: center; gap: 6px; height: var(--cal-cell); padding: 0 8px; }
+    .cal .cal-title { font-size: var(--fs-md); font-weight: 600; }
+    .cal-title .icon { color: var(--muted); transition: transform var(--t-fast); }
+    .cal-title[aria-expanded="true"] .icon { transform: rotate(180deg); }
+    .cal table { border-collapse: collapse; }
+    .cal th { width: var(--cal-cell); height: 24px; padding: 0; font-size: var(--fs-xs); font-weight: 500; color: var(--muted); text-align: center; }
+    .cal td { padding: 0; }
+    .cal td button { display: block; width: var(--cal-cell); height: var(--cal-cell); padding: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .cal td button.out { color: var(--muted); }
+    .cal td button.out:hover { color: var(--muted-strong); }
+    .cal .months { width: calc(var(--cal-cell) * 7); table-layout: fixed; }
+    .cal .months button { width: 100%; height: calc(var(--cal-cell) * 1.5); font-family: var(--sans); }
+    .cal button[aria-current] { border-color: var(--muted); }
+    .cal [aria-selected="true"] > button, .cal [aria-selected="true"] > button:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+    .cal button[aria-disabled="true"], .cal button[aria-disabled="true"]:hover { background: transparent; color: var(--muted); text-decoration: line-through; cursor: not-allowed; }
+    .cal-foot { display: flex; justify-content: space-between; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+    .cal-foot button { height: 28px; padding: 0 8px; }
+    .cal .cal-foot button { color: var(--accent); font-weight: 500; }
+    .cal .cal-foot button:hover { color: var(--text); }
+    .cal .cal-foot button[aria-disabled="true"] { color: var(--muted); text-decoration: none; }
+    @media (max-width: 600px) { .cal { --cal-cell: 36px; } .cal-foot button { height: 34px; } }
+
+    /* Number field: own stepper, the browser's spinner is hidden */
+    .num-field { display: inline-flex; width: 148px; height: var(--h-control); overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--surface);
+      transition: border-color var(--t-fast); }
+    .num-field:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    .num-field:focus-within { border-color: var(--accent); }
+    .num-field input { flex: 1; min-width: 0; height: 100%; padding: 0 10px; border: 0; outline: 0; background: transparent; color: var(--text);
+      font-family: var(--mono); font-size: var(--fs-body); font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+    .num-field input::-webkit-inner-spin-button, .num-field input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .num-field button { flex: none; width: 30px; padding: 0; border: 0; border-left: 1px solid var(--border); background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+    .num-field button:hover { background: var(--btn); color: var(--text); }
+    .num-field button .icon { width: 14px; height: 14px; }
+    .key-list { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; align-items: center; margin: 0; font-size: var(--fs-sm); }
+    .key-list dt { display: flex; gap: 4px; }
+    .key-list dd { margin: 0; color: var(--muted); }
     .chart { display: grid; gap: 10px; }
     .bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; align-items: end; height: 150px; padding: 0 4px; border-bottom: 1px solid var(--border); position: relative; }
     .bars::before { content: ""; position: absolute; inset: 0 0 50% 0; border-top: 1px dashed var(--chart-grid); border-bottom: 1px dashed var(--chart-grid); pointer-events: none; }
@@ -1148,16 +1202,138 @@
     .check-pill.danger-selected { border-color: color-mix(in srgb, var(--red) var(--tint-line), var(--border)); background: color-mix(in srgb, var(--red) var(--tint-fill), var(--tint-base)); color: var(--red); font-weight: 600; }
     .check-pill .icon { width: 12px; height: 12px; }
 
+    /* Select: controls.js builds the trigger and list from a plain <select> */
+    .select { position: relative; display: inline-flex; min-width: 0; max-width: 100%; }
+    .select > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+    .select.system > select { pointer-events: auto; font-size: 16px; } /* touch: the system picker opens */
+    .fld .select { display: flex; }
     .select-trigger { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); width: 100%; height: var(--h-control); padding: 0 10px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); color: var(--text); font: inherit; font-size: var(--fs-body); cursor: pointer; }
-    .select-trigger[aria-expanded="true"] { border-color: var(--accent); }
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); color: var(--text); font: inherit; font-size: var(--fs-body); text-align: left; cursor: pointer;
+      transition: border-color var(--t-fast); }
+    .select-trigger:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    .select-trigger:focus-visible, .select-trigger[aria-expanded="true"], .select.system:focus-within .select-trigger { outline: 0; border-color: var(--accent); }
+    .select.err .select-trigger { border-color: var(--red); }
+    .select-trigger:disabled { background: var(--btn); border-color: var(--border); color: var(--muted); cursor: not-allowed; }
+    .select-trigger .txt { display: grid; min-width: 0; }
+    .select-trigger .val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .select-trigger .size { height: 0; overflow: hidden; visibility: hidden; white-space: nowrap; } /* keeps the width of the longest option */
+    .select-trigger .icon { flex: none; width: 15px; height: 15px; color: var(--muted); transition: transform var(--t-fast); }
     .select-trigger[aria-expanded="true"] .icon { transform: rotate(180deg); }
-    .select-popover { margin-top: 6px; padding: 5px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-3); box-shadow: var(--shadow-pop); }
-    .select-option { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); width: 100%; min-height: 32px; padding: 5px 9px; border: 1px solid transparent;
-      border-radius: var(--r-2); background: transparent; color: var(--text); font: inherit; font-size: var(--fs-body); text-align: left; cursor: pointer; }
-    .select-option:hover { background: var(--btn); }
+    .rate-select .select-trigger { height: calc(var(--h-control) - 2px); padding: 0 8px 0 6px; border: 0; background: transparent; }
+    .switcher .select-trigger { height: 28px; padding: 0 8px; font-size: var(--fs-sm); font-weight: 400; letter-spacing: 0; text-transform: none; }
+    .fp-head .select { max-width: 230px; }
+    .fp-head .select-trigger { height: 28px; font-family: var(--mono); }
+    .select-popover { max-height: 264px; margin: 0; padding: 5px; overflow-y: auto; background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-3); box-shadow: var(--shadow-pop); }
+    .select-popover[popover] { position: fixed; inset: auto; }
+    .select-popover.inline { position: relative; margin-top: 6px; }
+    .select-option { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 32px; padding: 5px 9px; border: 1px solid transparent;
+      border-radius: var(--r-2); font-size: var(--fs-body); cursor: pointer; }
+    .select-option > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .select-option:hover, .select-option.cursor { background: var(--btn); }
     .select-option.active { background: var(--accent-wash); border-color: var(--accent-line); font-weight: 600; }
-    .select-option .icon { width: 14px; height: 14px; color: var(--accent); }
+    .select-option.cursor { border-color: var(--muted); }
+    .select-option.active.cursor { border-color: var(--accent); }
+    .select-option[aria-disabled="true"] { background: transparent; color: var(--muted); text-decoration: line-through; cursor: not-allowed; }
+    .select-option .icon { flex: none; width: 14px; height: 14px; color: var(--accent); }
+    .select-option .note-opt { margin-left: auto; color: var(--muted-strong); font-size: var(--fs-sm); font-weight: 400; }
+    .select-group-label { padding: 8px 9px 4px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+    .select-empty { padding: 8px 9px; color: var(--muted); font-size: var(--fs-sm); }
+
+    /* ---------- Section 6: form inputs ---------- */
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .forms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 24px 22px; align-items: start; }
+    .forms > * { min-width: 0; }
+    fieldset.fld { margin: 0; padding: 0; border: 0; min-width: 0; }
+    fieldset.fld > legend { padding: 0; margin-bottom: 6px; }
+    .fld .note-opt, .fld .char-count { color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
+    .fld .char-count { justify-self: end; font-variant-numeric: tabular-nums; }
+    .fld textarea { field-sizing: content; max-height: 240px; line-height: 1.5; }
+    .fld textarea.err { border-color: var(--red); }
+
+    /* One frame for every single-line input with something attached: unit, prefix, buttons */
+    .inp { display: flex; align-items: center; height: var(--h-control); overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); transition: border-color var(--t-fast); }
+    .inp:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    .inp:focus-within { border-color: var(--accent); }
+    .inp.err, .fld.err .inp { border-color: var(--red); }
+    .inp input { flex: 1; min-width: 0; width: 100%; height: 100%; padding: 0 10px; border: 0; outline: 0; border-radius: 0; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-body); }
+    .inp.mono input, .inp input[data-copy] { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .inp .affix { flex: none; display: grid; place-items: center; height: 100%; padding: 0 10px; background: var(--panel); color: var(--muted); font-family: var(--mono); font-size: var(--fs-sm); }
+    .inp .affix:first-child { border-right: 1px solid var(--border); }
+    .inp .affix:last-child { border-left: 1px solid var(--border); }
+    .inp-btn { flex: none; display: grid; place-items: center; width: 30px; height: 100%; padding: 0; border: 0; border-radius: var(--r-1); background: transparent; color: var(--muted); cursor: pointer; }
+    .inp-btn:hover { background: var(--btn); color: var(--text); }
+    .inp-btn:focus-visible { outline-offset: -2px; }
+    .inp-btn.ok { color: var(--green); }
+    .inp-btn .icon { width: 15px; height: 15px; }
+    .inp input::-ms-reveal, .inp input::-ms-clear { display: none; }
+
+    /* Read-only keeps full text contrast and loses the fill; disabled is filled and muted */
+    .fld input[readonly], .fld textarea[readonly], .inp:has(> input[readonly]) { background: transparent; }
+    .fld input:disabled, .fld textarea:disabled, .inp:has(> input:disabled), .date:has(input:disabled), .num-field:has(input:disabled) { background: var(--btn); border-color: var(--border); color: var(--muted); cursor: not-allowed; }
+    .inp input:disabled, .date input:disabled, .num-field input:disabled { background: transparent; color: var(--muted); }
+
+    /* Checkbox and radio */
+    .choices { display: grid; gap: 2px; }
+    .choices .sub { display: grid; gap: 2px; margin-left: 7px; padding-left: 16px; border-left: 1px solid var(--border); }
+    .choice { display: flex; align-items: flex-start; gap: 9px; min-height: 28px; padding: 4px 0; font-size: var(--fs-body); line-height: 20px; cursor: pointer; }
+    .choice:has(:disabled) { color: var(--muted); cursor: not-allowed; }
+    .choice input { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 16px; height: 16px; margin: 2px 0 0; padding: 0; background: var(--surface);
+      border: 1.5px solid var(--muted); border-radius: var(--r-1); cursor: inherit; transition: background-color var(--t-fast), border-color var(--t-fast); }
+    .choice input[type="radio"] { border-radius: 50%; }
+    .choice:hover input:not(:disabled) { border-color: var(--accent); }
+    .choice input:checked, .choice input:indeterminate:not([type="radio"]) { background: var(--accent); border-color: var(--accent); }
+    .choice input[type="radio"]:checked { background: var(--surface); }
+    /* The marks are centred by the grid, so any border width or zoom level keeps them in the middle */
+    .choice input { display: grid; place-content: center; }
+    .choice input::after { content: ""; display: none; width: 12px; height: 12px; background: var(--on-accent); }
+    .choice input:checked::after, .choice input:indeterminate:not([type="radio"])::after { display: block; }
+    .choice input[type="checkbox"]::after { -webkit-mask: var(--mark) center / 12px 12px no-repeat; mask: var(--mark) center / 12px 12px no-repeat;
+      --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E"); }
+    .choice input[type="checkbox"]:indeterminate::after { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E"); }
+    .choice input[type="radio"]::after { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .choice input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choice input:disabled, .choice input:disabled:checked { background: var(--btn); border-color: var(--border); }
+    .choice input:disabled::after, .choice input[type="radio"]:disabled::after { background: var(--muted); }
+    .choice small { display: block; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; }
+    @media (max-width: 600px) { .choice { min-height: 34px; padding: 7px 0; } }
+
+    /* Range: flat track, square-cornered thumb. The fill is an element, not a gradient */
+    .range-row { display: flex; align-items: center; gap: 12px; }
+    .range-row output { flex: none; min-width: 64px; text-align: right; font-family: var(--mono); font-size: var(--fs-body); font-variant-numeric: tabular-nums; }
+    .range { --p: 0; position: relative; flex: 1; display: block; height: 24px; }
+    .range::before, .range::after { content: ""; position: absolute; left: 0; top: 10px; height: 4px; border-radius: var(--r-1); pointer-events: none; }
+    .range::before { right: 0; background: var(--btn-hover); }
+    .range::after { width: calc(6px + (100% - 12px) * var(--p)); background: var(--accent); }
+    .range input { appearance: none; -webkit-appearance: none; position: relative; z-index: 1; display: block; width: 100%; height: 24px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .range input::-webkit-slider-runnable-track { height: 24px; background: transparent; }
+    .range input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 18px; margin-top: 3px; border: 1px solid var(--accent); border-radius: var(--r-1); background: var(--accent); }
+    .range input::-moz-range-track { height: 24px; background: transparent; }
+    .range input::-moz-range-thumb { box-sizing: border-box; width: 12px; height: 18px; border: 1px solid var(--accent); border-radius: var(--r-1); background: var(--accent); }
+    .range input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-1); }
+    .range:has(input:disabled)::after { background: var(--muted); }
+    .range input:disabled { cursor: not-allowed; }
+    .range input:disabled::-webkit-slider-thumb { background: var(--btn-hover); border-color: var(--muted); }
+    .range input:disabled::-moz-range-thumb { background: var(--btn-hover); border-color: var(--muted); }
+
+    .date-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .date-range .date { flex: 1 1 120px; min-width: 120px; }
+    .date-range > span:not(.date) { color: var(--muted); }
+    .cal td.mid { background: var(--accent-wash); }
+
+    .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: var(--h-control); padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-2); cursor: text; transition: border-color var(--t-fast); }
+    .tags:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    .tags:focus-within { border-color: var(--accent); }
+    .tags.err { border-color: var(--red); }
+    .tags input { flex: 1 1 90px; width: auto; min-width: 90px; height: 24px; padding: 0 6px; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: var(--fs-body); }
+    .tag-item { display: inline-flex; align-items: center; max-width: 100%; height: 24px; padding-left: 7px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-1); font-family: var(--mono); font-size: var(--fs-sm); }
+    .tag-item > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tag-item button { position: relative; flex: none; display: grid; place-items: center; width: 24px; height: 22px; padding: 0; border: 0; border-radius: var(--r-1); background: transparent; color: var(--muted); cursor: pointer; }
+    .tag-item button::after { content: ""; position: absolute; inset: -1px 0; } /* 24px hit area */
+    .tag-item button:hover { color: var(--red); }
+    .tag-item button:focus-visible { outline-offset: -2px; }
+    .tag-item .icon { width: 12px; height: 12px; }
+
+    .fld input.otp { width: 172px; height: 44px; padding: 0 0 0 14px; font-family: var(--mono); font-size: var(--fs-2xl); font-variant-numeric: tabular-nums; letter-spacing: 0.34em; }
 
     .label-row { display: inline-flex; align-items: center; gap: 4px; }
     .info-tip-btn { width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--r-2); background: transparent; color: var(--muted); display: inline-grid; place-items: center; cursor: pointer; }
@@ -1292,7 +1468,7 @@
     </header>
 
     <main class="spec">
-      <h1>NULL design reference · v2.4</h1>
+      <h1>NULL design reference · v2.5</h1>
       <p class="lead">Industrial / ops-console language: one accent per theme, flat 1px hairlines, near-square corners, no gradients or glows. Two density profiles share every token: <b>Console</b> (the NULL toolbar above) and <b>App</b> (forms and admin apps, section 3). All values come from <b>tokens.css</b>; rules are in <b>DESIGN.md</b>.</p>
 
       <div class="switcher" role="group" aria-label="Specimen settings">
@@ -1553,7 +1729,7 @@
             <div style="margin-top:12px"><div class="row" style="justify-content:space-between;font-size:var(--fs-sm);color:var(--muted);margin-bottom:6px"><span>Answered</span><span style="font-variant-numeric:tabular-nums;color:var(--text)">31 / 40</span></div><div class="progress" role="progressbar" aria-label="Answered" aria-valuemin="0" aria-valuemax="40" aria-valuenow="31"><i style="width:77.5%"></i></div></div>
             <div class="row" style="margin-top:16px; gap:12px; align-items:stretch">
               <div class="drop" style="flex:1 1 240px"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><b>Drop an .xlsx file or choose one</b><span>Template: question, A–D, answer, category · max 5 MB</span></div>
-              <label class="fld" style="flex:0 0 auto"><span style="font-size:var(--fs-sm);font-weight:500">Opens on</span><span class="date"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><input type="date" value="2026-12-15" aria-label="Opens on" /></span></label>
+              <div class="fld" style="flex:0 0 auto" lang="en-GB"><label class="a-label" for="opensOn">Opens on</label><span class="date"><input type="date" id="opensOn" value="2026-12-15" /></span></div>
             </div>
           </div>
         </div>
@@ -1571,7 +1747,7 @@
       </section>
 
       <section>
-        <h2>5 · Instrumentation rail · filter toolbar · custom select · info popover · check pills · detail cards · drawer</h2>
+        <h2>5 · Instrumentation rail · filter toolbar · select · date picker · number field · info popover · check pills · detail cards · drawer</h2>
 
         <div class="pipeline-panel" id="pipelineSpec" aria-label="6-stage verification pipeline">
           <div class="pipeline-header">
@@ -1687,17 +1863,40 @@
         </div>
 
         <div class="grid g2" style="margin-top:22px">
-          <div>
-            <div class="a-label" style="margin-bottom:8px">Custom select popover</div>
-            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="true">
-              <span>vn-strict-etsi-v1 (PDF and XML)</span>
-              <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div class="select-popover" role="listbox" aria-label="Validation policy">
-              <button type="button" class="select-option active" role="option" aria-selected="true"><span>vn-strict-etsi-v1 (PDF and XML)</span><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
-              <button type="button" class="select-option" role="option" aria-selected="false"><span>vn-einvoice-tt78-v1 (XML only)</span></button>
-              <button type="button" class="select-option" role="option" aria-selected="false"><span>vn-airgapped-offline-v1 (Offline CRL)</span></button>
+          <div lang="vi">
+            <div class="fld" style="justify-items:start">
+              <label class="a-label" for="sha1Stop">Ngày ngừng chấp nhận SHA-1</label>
+              <span class="date" data-inline><input type="date" id="sha1Stop" value="2030-01-01" max="2030-01-28" /></span>
             </div>
+          </div>
+          <div>
+            <div class="a-label" style="margin-bottom:8px">Date picker · keys</div>
+            <dl class="key-list">
+              <dt><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Day or week</dd>
+              <dt><kbd>Home</kbd><kbd>End</kbd></dt><dd>Start or end of the week</dd>
+              <dt><kbd>PgUp</kbd><kbd>PgDn</kbd></dt><dd>Month, with <kbd>Shift</kbd> for year</dd>
+              <dt><kbd>Enter</kbd></dt><dd>Choose the day</dd>
+              <dt><kbd>Esc</kbd></dt><dd>Close and return to the field</dd>
+            </dl>
+            <p class="note">Selected: solid <code>--accent</code>. Today: outline only. Struck through: outside <code>min</code> and <code>max</code>. Names and date order follow the nearest <code>lang</code>. Touch devices keep the system picker.</p>
+            <div class="fld" style="margin-top:16px; justify-items:start">
+              <label class="a-label" for="retryMax">Max retries</label>
+              <span class="num-field"><input type="number" id="retryMax" value="5" min="0" max="20" />
+                <button type="button" tabindex="-1" data-step="-1" aria-label="Decrease max retries"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+                <button type="button" tabindex="-1" data-step="1" aria-label="Increase max retries"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g2" style="margin-top:22px">
+          <div>
+            <div class="fld"><label class="a-label" for="policySel">Validation policy</label>
+              <select id="policySel" data-inline>
+                <option value="etsi" selected>vn-strict-etsi-v1 (PDF and XML)</option>
+                <option value="tt78">vn-einvoice-tt78-v1 (XML only)</option>
+                <option value="offline">vn-airgapped-offline-v1 (Offline CRL)</option>
+                <option value="legacy" disabled>vn-legacy-sha1 (retired)</option>
+              </select></div>
             <div style="margin-top:16px">
               <div class="a-label" style="margin-bottom:8px">Check pills (multi-select)</div>
               <div class="check-pills" id="checkPillsSpec">
@@ -1785,6 +1984,57 @@
           </div>
         </div>
       </section>
+      <section>
+        <h2>6 · Form inputs: checkbox · radio · range · text · combobox · time · month · date range · tags · code · secret</h2>
+        <form class="forms" id="formSpec" onsubmit="return false">
+          <fieldset class="fld"><legend class="a-label">Report sections</legend>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" data-check-all="part" /> All sections</label>
+              <div class="sub">
+                <label class="choice"><input type="checkbox" name="part" value="summary" checked /> Summary</label>
+                <label class="choice"><input type="checkbox" name="part" value="chain" checked /> Certificate chain</label>
+                <label class="choice"><input type="checkbox" name="part" value="raw" /> Raw evidence</label>
+                <label class="choice"><input type="checkbox" value="audit" checked disabled /> Audit log (always included)</label>
+              </div>
+            </div></fieldset>
+          <fieldset class="fld"><legend class="a-label">Revocation check</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="rev" value="ocsp" checked /><span>OCSP first<small>Falls back to CRL after the timeout.</small></span></label>
+              <label class="choice"><input type="radio" name="rev" value="crl" /> CRL only</label>
+              <label class="choice"><input type="radio" name="rev" value="none" disabled /> Skip (blocked by policy)</label>
+            </div></fieldset>
+          <div>
+            <div class="fld"><label class="a-label" for="cacheTtl">Cache lifetime</label>
+              <div class="range-row"><span class="range"><input type="range" id="cacheTtl" min="0" max="60" step="5" value="25" /></span><output for="cacheTtl" data-unit=" min"></output></div></div>
+            <div class="fld" style="margin-top:16px"><label class="a-label" for="ocspTimeout">OCSP timeout</label>
+              <span class="inp mono"><input id="ocspTimeout" inputmode="numeric" value="1500" aria-describedby="ocspUnit" /><span class="affix" id="ocspUnit">ms</span></span></div>
+          </div>
+          <div class="fld"><label class="a-label" for="tsaUrl">Timestamp server</label>
+            <span class="inp"><span class="affix">https://</span><input id="tsaUrl" value="tsa.example.com" /></span></div>
+          <div class="fld"><label class="a-label" for="pw">Password</label>
+            <span class="inp"><input type="password" id="pw" autocomplete="current-password" value="night-owl-42" /></span></div>
+          <div class="fld"><label class="a-label" for="apiKey">API key</label>
+            <span class="inp"><input type="password" id="apiKey" data-copy readonly autocomplete="off" value="nk_live_4f9a27c1e8b0" /></span></div>
+          <div class="fld" lang="vi"><label class="a-label" for="city">Tỉnh, thành phố</label>
+            <span class="inp"><input id="city" list="cities" data-strict placeholder="Gõ để tìm" /></span>
+            <datalist id="cities"><option value="Hà Nội"></option><option value="Thành phố Hồ Chí Minh"></option><option value="Đà Nẵng"></option><option value="Hải Phòng"></option><option value="Cần Thơ"></option><option value="Huế"></option><option value="Nghệ An"></option><option value="Quảng Ninh"></option><option value="Lâm Đồng"></option><option value="Khánh Hòa"></option></datalist></div>
+          <div class="fld"><label class="a-label" for="runAt">Daily run</label>
+            <span class="inp"><input type="time" id="runAt" value="02:30" /></span></div>
+          <div class="fld" lang="vi"><label class="a-label" for="period">Kỳ báo cáo</label>
+            <span class="date"><input type="month" id="period" value="2026-11" max="2030-12" /></span></div>
+          <fieldset class="fld" lang="en-GB"><legend class="a-label">Audit period</legend>
+            <span class="date-range"><span class="date"><input type="date" name="from" value="2026-12-07" aria-label="From" /></span><span>to</span><span class="date"><input type="date" name="to" value="2026-12-18" aria-label="To" /></span></span></fieldset>
+          <div class="fld"><label class="a-label" for="alertTo">Alert recipients</label>
+            <span class="tags"><input type="email" id="alertTo" name="alertTo" value="ops@example.com, soc@example.com" /></span><span class="hint">Press Enter or comma after each address.</span></div>
+          <div class="fld"><label class="a-label" for="reason">Reason <span class="note-opt">(optional)</span></label>
+            <textarea id="reason" data-max="120" rows="2">Certificate rotated ahead of the SHA-1 cut-off.</textarea></div>
+          <div class="fld"><label class="a-label" for="otp">6-digit code</label>
+            <input class="otp" id="otp" autocomplete="one-time-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" value="40817" /></div>
+          <div class="fld"><label class="a-label" for="roId">Policy ID <span class="note-opt">(read-only)</span></label><input id="roId" readonly value="pol_01JQ7K8M" /></div>
+          <div class="fld"><label class="a-label" for="disReg">Region</label><input id="disReg" disabled value="Set by your administrator" /></div>
+        </form>
+        <p class="note">Every control here starts as a plain HTML input; <code>controls.js</code> adds the panels and buttons. Without it the browser versions still work.</p>
+      </section>
     </main>
 
   </div>
@@ -1794,6 +2044,7 @@
       var root = document.documentElement;
       var sel = document.getElementById('themeSel');
       sel.addEventListener('change', function () { root.dataset.theme = sel.value; });
+      addEventListener('pageshow', function () { root.dataset.theme = sel.value; }); // a reload can bring back the last choice
       document.querySelectorAll('.seg').forEach(function (seg) {
         seg.addEventListener('click', function (e) {
           var b = e.target.closest('button'); if (!b) return;
@@ -1836,5 +2087,6 @@
       });
     })();
   </script>
+  <script src="controls.js"></script>
 </body>
 </html>

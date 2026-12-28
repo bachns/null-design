@@ -1,5 +1,5 @@
 /*
- * NULL design tokens · v2.4
+ * NULL design tokens · v2.5
  * Industrial / ops-console language. Read DESIGN.md for how to use them.
  *
  * Three independent switches, all on <html>:
@@ -154,6 +154,9 @@ html, body {
 :where(button, input, select, textarea) { font-family: inherit; }
 :where(b, strong) { font-weight: 600; }
 ::placeholder { color: var(--muted); opacity: 1; }
+/* Autofill: browsers paint their own fill. Cover it with --surface; separate rules, since an unknown selector drops a whole list. */
+input:-webkit-autofill, select:-webkit-autofill, textarea:-webkit-autofill { box-shadow: inset 0 0 0 100px var(--surface); -webkit-text-fill-color: var(--text); caret-color: var(--text); }
+input:autofill, select:autofill, textarea:autofill { box-shadow: inset 0 0 0 100px var(--surface); -webkit-text-fill-color: var(--text); caret-color: var(--text); filter: none; }
 kbd {
   font-family: var(--mono);
   font-size: var(--fs-xs);

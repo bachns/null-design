@@ -25,6 +25,7 @@ the stylesheet of a real-time log-tail monitor ([github.com/bachns/lota](https:/
 | [`DESIGN.md`](skills/null-design/DESIGN.md) | The contract: principles, two density profiles, colour rules, type scale, icons, every component, accessibility, copy, React + MUI notes, Do/Don't, checklist. |
 | [`tokens.css`](skills/null-design/tokens.css) | All CSS variables. Six seed colours per theme; panels, borders, tints and muted text are derived with `color-mix()`. 16 dark and 4 light themes. |
 | [`reference.html`](skills/null-design/reference.html) | Specimen of every component, built from the tokens. |
+| [`controls.js`](skills/null-design/controls.js) | Form controls in NULL style (select, combobox, date, time, tags and more). Upgrades plain HTML inputs, no dependencies. |
 | [`themes.json`](skills/null-design/themes.json) | 16-colour ANSI palettes for terminal and log views. |
 | [`fonts/`](skills/null-design/fonts) | IBM Plex Sans, IBM Plex Mono and Inter (latin + vietnamese), self-hosted. |
 
@@ -76,7 +77,7 @@ These tools read instruction files, not skill folders. Copy `skills/null-design`
 ### Without an agent
 
 Link `tokens.css` (it imports `fonts/fonts.css`), set `data-theme` on `<html>`, and copy component
-CSS from `reference.html`.
+CSS from `reference.html`. Load `controls.js` if you use its form controls.
 
 ## Rules in brief
 
